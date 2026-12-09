@@ -46,7 +46,9 @@ eslint.config.js  lint rules (flat config)
                 The "CI passed" job gates merges; add any new job to its `needs`.
 .github/rulesets/main.json  branch protection for main (PR + "CI passed" + CodeQL). Applied in
                 GitHub settings; editing this file alone changes nothing.
-.github/dependabot.yml  weekly npm + Actions updates. Actions are pinned to commit SHAs.
+.github/dependabot.yml  weekly grouped npm + Actions updates. Actions are pinned to commit SHAs.
+.github/workflows/dependabot-auto-merge.yml  enables auto-merge on Dependabot PRs; GitHub merges
+                them once "CI passed" is green.
 test/           one *.test.js per src module + build.test.js (whole-site, temp dirs)
 test/fixtures/  small posts/ + data.json used by tests
 spec/           the original hand-made HTML design. Reference only; never edited by the build.

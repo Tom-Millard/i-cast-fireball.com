@@ -131,8 +131,11 @@ the **CI passed** check is green. CI (`.github/workflows/ci.yml`) runs on every 
 - **Security**: `npm audit`, npm registry signature checks, dependency review of the PR's changes,
   and CodeQL code scanning.
 
-It also runs weekly to catch newly published vulnerabilities, and Dependabot opens weekly PRs to
-update dependencies.
+It also runs weekly to catch newly published vulnerabilities.
+
+**Dependabot** opens up to two PRs every Monday: one with all npm updates, one with all GitHub
+Actions updates. They merge themselves (squash) as soon as CI passes. If CI fails, the PR stays
+open for you to fix or close.
 
 ## Project layout
 
