@@ -1,6 +1,8 @@
 # Lint, security and tests. Runs on every PR into main and on main itself.
 # Branch protection (.github/rulesets/main.json) requires the "CI passed" job,
 # which only succeeds when every other job did. Add new jobs to its `needs`.
+# On main (a merged PR, or a manual "Run workflow"), the Deploy job then builds
+# the site and publishes it to Cloudflare, but only if "CI passed" succeeded.
 name: CI
 
 on:
@@ -9,14 +11,17 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 6 * * 1' # weekly, to catch newly published vulnerabilities
+    - cron: '0 6 * * 1' # weekly, to catch newly published vulnerabilities (does not deploy)
+  workflow_dispatch: # manual run from the Actions tab; on main it also deploys
 
 permissions:
   contents: read
 
+# A newer push to a PR cancels its older run. Runs on main are never cancelled,
+# so a deploy is never stopped half way.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions are pinned to commit SHAs (tag in the comment); Dependabot keeps them current.
 # Node version: .nvmrc (always the latest Node release; bump it when a new one ships).
@@ -111,3 +116,38 @@ jobs:
         run: |
           echo "$RESULTS"
           echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'
+
+  deploy:
+    name: Deploy
+    needs: ci-passed
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://i-cast-fireball.com
+    concurrency:
+      group: deploy-production # one deploy at a time, in merge order
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Check the live site
+        run: |
+          for path in / /tags /no-such-page; do
+            want=200; [ "$path" = /no-such-page ] && want=404
+            got=$(curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 5 "https://i-cast-fireball.com$path")
+            echo "$path -> $got (want $want)"
+            [ "$got" = "$want" ]
+          done
