@@ -119,10 +119,6 @@ blockquote { margin: 1.25rem 0; padding-inline-start: 1rem; border-inline-start:
 .tag-index .name { flex: 1; }
 .tag-index .count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* ---------- footer ---------- */
-.site-foot { border-top: 1px solid var(--rule); padding-block: 1.5rem 3rem; color: var(--muted); font-size: .875rem; }
-.site-foot p { margin: 0; }
-
 /* ---------- print ---------- */
 @media print {
   .site-head nav, .skip { display: none; }

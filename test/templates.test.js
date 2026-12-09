@@ -79,6 +79,13 @@ test('layout marks the current nav item', () => {
   assert.doesNotMatch(html, /<a href="\.\/" aria-current/);
 });
 
+test('layout has only a Tags link in the nav (the site name links home) and no footer', () => {
+  const html = layout({ site, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<a class="site-name" href="\.\/">Journal<\/a>/);
+  assert.doesNotMatch(html, /<li><a href="\.\/">/);
+  assert.doesNotMatch(html, /<footer/);
+});
+
 test('layout falls back to lang "en" and an empty description when none is set', () => {
   const html = layout({ site: { title: 'J', url: 'https://example.test' }, path: 'index.html', root: './', body: '' });
   assert.match(html, /<html lang="en">/);

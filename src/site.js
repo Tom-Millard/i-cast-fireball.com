@@ -10,7 +10,6 @@ export function buildPages(posts, site) {
 
   page('index.html', {
     root: './',
-    current: 'journal',
     body: ['      <h1 class="visually-hidden">All entries</h1>', ...posts.map((p) => postCard(p, './'))].join('\n'),
   });
 
