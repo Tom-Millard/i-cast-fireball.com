@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "work-journal",
   "compatibility_date": "2026-12-09",
+  // Not a secret; saves wrangler looking it up from the API token (CI and local).
+  "account_id": "378dc8c47c880c3c682b95906f1d2f99",
   "workers_dev": false, // one address only: no duplicate copy at *.workers.dev
   // Serves the site on the domain (zone is in this Cloudflare account; DNS is managed by Cloudflare).
   "routes": [{ "pattern": "i-cast-fireball.com", "custom_domain": true }],

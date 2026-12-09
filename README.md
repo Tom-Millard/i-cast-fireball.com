@@ -106,6 +106,13 @@ Don't edit files in `dist/`; they're replaced on every build.
 
 The site is hosted on Cloudflare Workers (config in `wrangler.jsonc`).
 
+**Automatic:** every merge into `main` deploys. CI runs on `main`, and if **CI passed** is green
+the **Deploy** job builds the site, publishes it, and checks the live pages respond. It uses the
+`CLOUDFLARE_API_TOKEN` repository secret. To redeploy without a merge, open **Actions → CI → Run
+workflow** on `main`. Deploys show under the repo's **Environments → production**.
+
+**Manual (from your machine):**
+
 1. Put a Cloudflare API token in `.env` (it's git-ignored):
 
    ```
@@ -114,7 +121,7 @@ The site is hosted on Cloudflare Workers (config in `wrangler.jsonc`).
 
    Create it at <https://dash.cloudflare.com/profile/api-tokens> with the
    **Edit Cloudflare Workers** template.
-2. Run `npm run deploy`. It runs the tests, builds `dist/`, and uploads it. If the tests or the
+2. Run `npm run deploy`. It lints, runs the tests, builds `dist/`, and uploads it. If the tests or the
    build fail, nothing is deployed.
 
 The live site is at <https://i-cast-fireball.com>. Pages are served at clean URLs

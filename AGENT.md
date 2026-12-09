@@ -19,7 +19,7 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | `npm run build` | Build the real site into `dist/`. |
 | `npm run clean` | Delete `dist/`. |
 | `npm run dev` | Build, then serve `dist/` at http://localhost:8080 with Cloudflare's URL rules (`src/serve.js`). |
-| `npm run deploy` | `npm run check` && `wrangler deploy`. Publishes publicly: only when asked. |
+| `npm run deploy` | `npm run check` && `wrangler deploy` from this machine. Publishes publicly: only when asked. Normally CI deploys on merge to main. |
 
 Requires Node ≥ 26. Always target the latest Node release: `.nvmrc` is the single source
 (CI reads it); when a new Node major ships, bump `.nvmrc` and `engines` together and use its new APIs
@@ -44,6 +44,9 @@ wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean UR
 eslint.config.js  lint rules (flat config)
 .github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), npm audit, dependency review, CodeQL.
                 The "CI passed" job gates merges; add any new job to its `needs`.
+                On main (push or manual run) a Deploy job runs after "CI passed": build,
+                `wrangler deploy` (CLOUDFLARE_API_TOKEN repo secret), then a live smoke test.
+                Merging to main = deploying to production.
 .github/rulesets/main.json  branch protection for main (PR + "CI passed" + CodeQL). Applied in
                 GitHub settings; editing this file alone changes nothing.
 .github/dependabot.yml  weekly grouped npm + Actions updates. Actions are pinned to commit SHAs.
