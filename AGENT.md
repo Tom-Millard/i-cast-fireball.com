@@ -21,7 +21,9 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | `npm run dev` | Build, then serve `dist/` at http://localhost:8080 with Cloudflare's URL rules (`src/serve.js`). |
 | `npm run deploy` | `npm run check` && `wrangler deploy`. Publishes publicly: only when asked. |
 
-Requires Node ≥ 22 (CI tests 22 and 24). The only runtime dependency is `marked`; dev dependencies are
+Requires Node ≥ 26. Always target the latest Node release: `.nvmrc` is the single source
+(CI reads it); when a new Node major ships, bump `.nvmrc` and `engines` together and use its new APIs
+(e.g. `import.meta.dirname`, `import.meta.main`). The only runtime dependency is `marked`; dev dependencies are
 `wrangler`, `eslint`, `@eslint/js` and `globals`. Don't add packages without a clear need.
 
 ## Layout
@@ -40,7 +42,7 @@ src/
 wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
                 and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
 eslint.config.js  lint rules (flat config)
-.github/workflows/ci.yml  CI: lint, tests (Node 22+24), npm audit, dependency review, CodeQL.
+.github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), npm audit, dependency review, CodeQL.
                 The "CI passed" job gates merges; add any new job to its `needs`.
 .github/rulesets/main.json  branch protection for main (PR + "CI passed" + CodeQL). Applied in
                 GitHub settings; editing this file alone changes nothing.

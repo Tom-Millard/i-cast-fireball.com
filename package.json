@@ -16,7 +16,7 @@
     "deploy": "npm run check && wrangler deploy"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "dependencies": {
     "marked": "18.4.1"

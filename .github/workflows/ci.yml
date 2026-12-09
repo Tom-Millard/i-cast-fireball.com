@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 # Actions are pinned to commit SHAs (tag in the comment); Dependabot keeps them current.
+# Node version: .nvmrc (always the latest Node release; bump it when a new one ships).
 # npm ci --ignore-scripts: nothing here needs dependency install scripts (e.g. wrangler's
 # workerd binary), and skipping them means a compromised package can't run code in CI.
 jobs:
@@ -31,25 +32,21 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run lint
 
   test:
-    name: Test (Node ${{ matrix.node }})
+    name: Test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node }}
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
@@ -65,7 +62,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Known vulnerabilities (moderate or worse fails)

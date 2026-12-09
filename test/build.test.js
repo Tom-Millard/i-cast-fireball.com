@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { build } from '../src/build.js';
 
-const fixtures = fileURLToPath(new URL('./fixtures', import.meta.url));
+const fixtures = join(import.meta.dirname, 'fixtures');
 
 test('build writes the whole site from posts + data.json into outDir', async () => {
   const outDir = await mkdtemp(join(tmpdir(), 'journal-'));

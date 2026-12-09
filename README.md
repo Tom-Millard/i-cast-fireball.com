@@ -6,7 +6,7 @@ The pages use system fonts, need no JavaScript, and work in light and dark mode.
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) 22 or newer.
+You need [Node.js](https://nodejs.org/) 26 or newer (the version is in `.nvmrc`; with nvm, run `nvm use`).
 
 ```sh
 npm install
@@ -127,7 +127,7 @@ The live site is at <https://i-cast-fireball.com>. Pages are served at clean URL
 the **CI passed** check is green. CI (`.github/workflows/ci.yml`) runs on every PR into `main`:
 
 - **Lint**: ESLint.
-- **Tests**: `npm test` and a real `npm run build`, on Node 22 and 24.
+- **Tests**: `npm test` and a real `npm run build`, on Node 26 (from `.nvmrc`).
 - **Security**: `npm audit`, npm registry signature checks, dependency review of the PR's changes,
   and CodeQL code scanning.
 

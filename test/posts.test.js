@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { parseFilename, readPosts } from '../src/posts.js';
 
-const fixtures = fileURLToPath(new URL('./fixtures/posts', import.meta.url));
+const fixtures = join(import.meta.dirname, 'fixtures/posts');
 
 test('parseFilename splits a dated filename into slug and date', () => {
   assert.deepEqual(parseFilename('2026-12-09-description.md'), {
@@ -37,7 +37,6 @@ test('readPosts reads every .md file with its markdown', async () => {
 test('readPosts accepts an upper-case .MD extension', async () => {
   const { mkdtemp, writeFile } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
-  const { join } = await import('node:path');
   const dir = await mkdtemp(join(tmpdir(), 'journal-posts-'));
   await writeFile(join(dir, '2026-12-10-shouty.MD'), 'Lorem.');
   const [post] = await readPosts(dir);
