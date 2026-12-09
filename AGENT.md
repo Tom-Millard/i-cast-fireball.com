@@ -12,9 +12,10 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | Command | What it does |
 |---|---|
 | `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
+| `npm run test:coverage` | Tests + coverage of `src/` (Node's built-in coverage). Fails below 80% lines/branches/functions. |
 | `npm run lint` | ESLint (`eslint.config.js`). Must pass before you finish. |
 | `npm run audit` | `npm audit --audit-level=moderate`. |
-| `npm run check` | lint && test && build: the local equivalent of CI. |
+| `npm run check` | lint && test:coverage && build: the local equivalent of CI. |
 | `npm run test:watch` | Re-run tests on change. |
 | `npm run build` | Build the real site into `dist/`. |
 | `npm run clean` | Delete `dist/`. |
@@ -86,6 +87,7 @@ The key is the post's filename without `.md`. The date comes from the filename o
 
 ## How to work here
 
+- **Coverage ≥ 80%** (lines, branches, functions) for `src/`, enforced in CI. New code needs tests.
 - **TDD.** Write or extend a failing test first, see it fail, then implement. Use `node:test` +
   `node:assert/strict`; no test framework. Keep `site.js`/`templates.js` pure so they're unit-testable.
 - **Keep it minimal.** The owner prefers the least code that does the job. Don't add features
