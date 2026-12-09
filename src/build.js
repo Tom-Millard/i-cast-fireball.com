@@ -1,11 +1,10 @@
 import { mkdir, writeFile, rm, copyFile, rename } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { readPosts } from './posts.js';
 import { loadData, mergePosts, checkSite } from './data.js';
 import { buildPages } from './site.js';
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;
 const root = resolve(here, '..');
 
 /**
@@ -42,7 +41,7 @@ export async function build({
   return { posts: posts.length, pages: pages.length, outDir };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   build().then(
     ({ posts, pages, outDir }) => console.log(`Built ${pages} pages from ${posts} posts into ${outDir}`),
     (err) => {

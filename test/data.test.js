@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { loadData, mergePosts } from '../src/data.js';
 
-const dataFile = fileURLToPath(new URL('./fixtures/data.json', import.meta.url));
+const dataFile = join(import.meta.dirname, 'fixtures/data.json');
 
 const post = (slug, date = slug.slice(0, 10)) => ({ slug, date, markdown: 'Lorem ipsum.' });
 const meta = (extra = {}) => ({ title: 'T', summary: 'S', tags: ['a'], ...extra });
@@ -15,7 +15,7 @@ test('loadData reads site and posts', async () => {
 });
 
 test('loadData names the file when the JSON is invalid', async () => {
-  const bad = fileURLToPath(new URL('./fixtures/posts/2026-12-08-older-post.md', import.meta.url));
+  const bad = join(import.meta.dirname, 'fixtures/posts/2026-12-08-older-post.md');
   await assert.rejects(loadData(bad), /older-post\.md/);
 });
 
@@ -58,7 +58,6 @@ test('mergePosts fails when required fields are missing or the wrong type', () =
 test('loadData fails clearly when the JSON is not an object', async () => {
   const { mkdtemp, writeFile } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
-  const { join } = await import('node:path');
   const dir = await mkdtemp(join(tmpdir(), 'journal-data-'));
   for (const body of ['null', '[]', '{"posts": []}']) {
     const file = join(dir, 'data.json');

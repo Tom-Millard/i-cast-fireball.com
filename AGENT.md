@@ -12,13 +12,19 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | Command | What it does |
 |---|---|
 | `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
+| `npm run lint` | ESLint (`eslint.config.js`). Must pass before you finish. |
+| `npm run audit` | `npm audit --audit-level=moderate`. |
+| `npm run check` | lint && test && build: the local equivalent of CI. |
 | `npm run test:watch` | Re-run tests on change. |
 | `npm run build` | Build the real site into `dist/`. |
 | `npm run clean` | Delete `dist/`. |
 | `npm run dev` | Build, then serve `dist/` at http://localhost:8080 with Cloudflare's URL rules (`src/serve.js`). |
-| `npm run deploy` | `npm test` && build && `wrangler deploy`. Publishes publicly: only when asked. |
+| `npm run deploy` | `npm run check` && `wrangler deploy`. Publishes publicly: only when asked. |
 
-Requires Node ≥ 20. The only runtime dependency is `marked`; `wrangler` is the only dev dependency. Don't add packages without a clear need.
+Requires Node ≥ 26. Always target the latest Node release: `.nvmrc` is the single source
+(CI reads it); when a new Node major ships, bump `.nvmrc` and `engines` together and use its new APIs
+(e.g. `import.meta.dirname`, `import.meta.main`). The only runtime dependency is `marked`; dev dependencies are
+`wrangler`, `eslint`, `@eslint/js` and `globals`. Don't add packages without a clear need.
 
 ## Layout
 
@@ -35,6 +41,14 @@ src/
   assets/style.css   the stylesheet copied to dist/ — edit THIS one
 wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
                 and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
+eslint.config.js  lint rules (flat config)
+.github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), npm audit, dependency review, CodeQL.
+                The "CI passed" job gates merges; add any new job to its `needs`.
+.github/rulesets/main.json  branch protection for main (PR + "CI passed" + CodeQL). Applied in
+                GitHub settings; editing this file alone changes nothing.
+.github/dependabot.yml  weekly grouped npm + Actions updates. Actions are pinned to commit SHAs.
+.github/workflows/dependabot-auto-merge.yml  enables auto-merge on Dependabot PRs; GitHub merges
+                them once "CI passed" is green.
 test/           one *.test.js per src module + build.test.js (whole-site, temp dirs)
 test/fixtures/  small posts/ + data.json used by tests
 spec/           the original hand-made HTML design. Reference only; never edited by the build.
@@ -98,6 +112,7 @@ The key is the post's filename without `.md`. The date comes from the filename o
 
 - Dev machine is WSL2. Run `npm run dev`, then open http://localhost:8080 in Chrome on Windows
   (WSL2 forwards localhost).
-- Git repo: https://github.com/Tom-Millard/i-cast-fireball.com (branch `main`). Never commit `.env`.
+- Git repo: https://github.com/Tom-Millard/i-cast-fireball.com. `main` is protected: work on a branch
+  and open a PR; CI must pass to merge. Never commit `.env`.
 - Deploys go to Cloudflare Workers (`work-journal`, https://i-cast-fireball.com, custom domain in wrangler.jsonc).
   Wrangler reads `CLOUDFLARE_API_TOKEN` from `.env` automatically. Never print or commit `.env`.

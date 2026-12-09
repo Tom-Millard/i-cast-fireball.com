@@ -8,7 +8,6 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -67,8 +66,8 @@ export function createServer(dir) {
   });
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const dist = join(fileURLToPath(new URL('..', import.meta.url)), 'dist');
+if (import.meta.main) {
+  const dist = join(import.meta.dirname, '..', 'dist');
   const port = Number(process.env.PORT) || 8080;
   createServer(dist)
     .on('error', (err) => {
