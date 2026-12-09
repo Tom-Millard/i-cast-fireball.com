@@ -8,7 +8,7 @@
     "build": "node src/build.js",
     "test": "node --test test/",
     "test:watch": "node --test --watch test/",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include-all --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 test/",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include-all --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/",
     "lint": "eslint .",
     "audit": "npm audit --audit-level=moderate",
     "check": "npm run lint && npm run test:coverage && npm run build",

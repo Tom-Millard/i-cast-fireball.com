@@ -41,6 +41,9 @@ export async function build({
   return { posts: posts.length, pages: pages.length, outDir };
 }
 
+// Command-line entry point. Excluded from coverage: it only wires the tested code to
+// the real folders and the console (`npm run build` runs it in CI), and testing it would touch the real dist/.
+/* node:coverage disable */
 if (import.meta.main) {
   build().then(
     ({ posts, pages, outDir }) => console.log(`Built ${pages} pages from ${posts} posts into ${outDir}`),
@@ -50,3 +53,4 @@ if (import.meta.main) {
     },
   );
 }
+/* node:coverage enable */

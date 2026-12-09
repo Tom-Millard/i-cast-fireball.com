@@ -77,7 +77,7 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 |---|---|
 | `npm run build` | Build the site into `dist/` |
 | `npm test` | Run the tests |
-| `npm run test:coverage` | Run the tests with a coverage report; fails below 80% |
+| `npm run test:coverage` | Run the tests with a coverage report; fails below 100% |
 | `npm run lint` | Check the code with ESLint |
 | `npm run audit` | Check dependencies for known vulnerabilities |
 | `npm run check` | Lint, test with coverage, and build: what CI runs. Do this before opening a PR |
@@ -136,7 +136,7 @@ the **CI passed** check is green. CI (`.github/workflows/ci.yml`) runs on every 
 
 - **Lint**: ESLint.
 - **Tests**: the tests with code coverage, and a real `npm run build`, on Node 26 (from `.nvmrc`).
-  Coverage of `src/` must stay at 80% or more for lines, branches and functions, or CI fails.
+  Coverage of `src/` must stay at 100% for lines, branches and functions, or CI fails.
   The coverage table is shown on each CI run's **Summary** page.
 - **Security**: `npm audit`, npm registry signature checks, dependency review of the PR's changes,
   and CodeQL code scanning.

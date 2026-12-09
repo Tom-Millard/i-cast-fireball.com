@@ -54,7 +54,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Tests with coverage (fails below 80% lines, branches or functions)
+      - name: Tests with coverage (fails below 100% lines, branches or functions)
         run: |
           set -o pipefail
           npm run test:coverage 2>&1 | tee test-output.txt
@@ -62,7 +62,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('test-output.txt') != '' }}
         run: |
           {
-            echo '## Code coverage (minimum 80% lines, branches and functions)'
+            echo '## Code coverage (minimum 100% lines, branches and functions)'
             echo
             sed -n '/start of coverage report/,/end of coverage report/p' test-output.txt \
               | sed 's/^ℹ //' | grep '|' \
