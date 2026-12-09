@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work journal</title>
+  <meta name="claude:search" content="A simple work journal or dev log: a list of posts, each with a title, date and time, a short write-up and tag chips, plus a tag index and a page per tag. Plain system fonts in a 750px column, light and dark themes, no JavaScript. Resembles a traditional blog or engineering changelog.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-head">
+      <a class="site-name" href="index.html">Work journal</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Journal</a></li>
+          <li><a href="tags.html">Tags</a></li>
+          <li><a href="feed.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <h1 class="visually-hidden">All entries</h1>
+
+      <article class="entry">
+        <h2><a href="entry.html">Tracked down the flaky checkout test</a></h2>
+        <time class="stamp" datetime="2026-12-09T15:40+00:00">9 December 2026, 15:40</time>
+        <p>The test only failed when the run crossed midnight UTC. The fixture built “today” with <code>toISOString()</code>, so the date flipped mid-suite. Swapped to a fixed clock and it has passed 200 runs in a row.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/testing.html">testing</a></li><li><a href="tags/debugging.html">debugging</a></li><li><a href="tags/checkout.html">checkout</a></li></ul>
+      </article>
+      <article class="entry">
+        <h2><a href="entry.html">Pairing on the search index rebuild</a></h2>
+        <time class="stamp" datetime="2026-12-09T11:05+00:00">9 December 2026, 11:05</time>
+        <p>Walked through the batch job with Sam. Agreed to chunk by tenant rather than by row count, which keeps each batch under the memory limit and makes retries cheaper.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/pairing.html">pairing</a></li><li><a href="tags/search.html">search</a></li></ul>
+      </article>
+      <article class="entry">
+        <h2><a href="entry.html">Stand-up</a></h2>
+        <time class="stamp" datetime="2026-12-09T09:20+00:00">9 December 2026, 09:20</time>
+        <p>Picking up the flaky test today. Blocked on nothing.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/meetings.html">meetings</a></li></ul>
+      </article>
+      <article class="entry">
+        <h2><a href="entry.html">Wrote up the caching decision</a></h2>
+        <time class="stamp" datetime="2026-12-08T16:30+00:00">8 December 2026, 16:30</time>
+        <p>Short ADR: keep the CDN cache at five minutes for product pages and purge on publish, rather than moving to stale-while-revalidate this quarter.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/writing.html">writing</a></li><li><a href="tags/performance.html">performance</a></li></ul>
+      </article>
+      <article class="entry">
+        <h2><a href="entry.html">Accessibility pass on the account settings form</a></h2>
+        <time class="stamp" datetime="2026-12-08T13:10+00:00">8 December 2026, 13:10</time>
+        <p>Every input now has a real <code>&lt;label&gt;</code>, errors are tied to fields with <code>aria-describedby</code>, and focus moves to the first error on submit. Tested with VoiceOver and keyboard only.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/accessibility.html">accessibility</a></li><li><a href="tags/frontend.html">frontend</a></li></ul>
+      </article>
+      <article class="entry">
+        <h2><a href="entry.html">Planning for the new quarter</a></h2>
+        <time class="stamp" datetime="2026-12-07T10:00+00:00">7 December 2026, 10:00</time>
+        <p>Three goals made the cut: faster search, fewer flaky tests, and the settings redesign. Everything else goes on the “maybe” list.</p>
+        <ul class="tags" aria-label="Tags"><li><a href="tags/planning.html">planning</a></li><li><a href="tags/meetings.html">meetings</a></li></ul>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <p>Written by hand, one entry at a time.</p>
+    </footer>
+  </div>
+</body>
+</html>

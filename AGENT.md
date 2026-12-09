@@ -1,0 +1,103 @@
+# AGENT.md
+
+Notes for AI coding agents working on this repo. Humans: see `README.md`.
+
+## What this is
+
+A tiny static site generator for a personal work journal, written in Node (ESM, no framework).
+`posts/*.md` + `data.json` → `npm run build` → plain HTML in `dist/`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
+| `npm run test:watch` | Re-run tests on change. |
+| `npm run build` | Build the real site into `dist/`. |
+| `npm run clean` | Delete `dist/`. |
+| `npm run dev` | Build, then serve `dist/` at http://localhost:8080 with Cloudflare's URL rules (`src/serve.js`). |
+| `npm run deploy` | `npm test` && build && `wrangler deploy`. Publishes publicly: only when asked. |
+
+Requires Node ≥ 20. The only runtime dependency is `marked`; `wrangler` is the only dev dependency. Don't add packages without a clear need.
+
+## Layout
+
+```
+posts/YYYY-MM-DD-slug.md   post bodies (Markdown only, no front matter)
+data.json                  site settings + per-post metadata, keyed by slug
+src/
+  serve.js      `npm run dev` server (node:http, no deps). Mirrors wrangler.jsonc's URL rules; keep in step.
+  build.js      entry point / CLI; orchestrates, writes dist/ atomically (temp dir + rename)
+  posts.js      parseFilename(), readPosts()
+  data.js       loadData(), checkSite(), mergePosts() — all validation lives here
+  site.js       buildPages(posts, site) -> [{ path, html }]; pure, no I/O
+  templates.js  escapeHtml, formatDate, tagSlug, layout, postCard, stamp, tagList
+  assets/style.css   the stylesheet copied to dist/ — edit THIS one
+wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
+                and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
+test/           one *.test.js per src module + build.test.js (whole-site, temp dirs)
+test/fixtures/  small posts/ + data.json used by tests
+spec/           the original hand-made HTML design. Reference only; never edited by the build.
+dist/           generated output. Never edit by hand; it's git-ignored.
+```
+
+## data.json shape
+
+```json
+{
+  "site": { "title": "…", "url": "https://…", "description": "…", "lang": "en-GB" },
+  "posts": {
+    "2026-12-09-description": {
+      "title": "required", "summary": "required", "tags": ["required", "array"],
+      "description": "optional, defaults to summary (meta description / og:description)",
+      "image": "optional path or URL, becomes og:image"
+    }
+  }
+}
+```
+
+The key is the post's filename without `.md`. The date comes from the filename only (no times).
+
+## Rules the build enforces (keep them)
+
+- Every `.md` needs a `data.json` entry and every entry needs a `.md`. Mismatch = build fails.
+- `site.title` and an absolute `site.url` are required.
+- Tags: repeats on a post (case/space-insensitive) are de-duplicated. A tag must have a non-empty
+  `tagSlug`. Two *different* tags that slug to the same page fail the build.
+- All validation runs before anything is written. `dist/` is replaced only after a complete
+  build succeeds.
+
+## How to work here
+
+- **TDD.** Write or extend a failing test first, see it fail, then implement. Use `node:test` +
+  `node:assert/strict`; no test framework. Keep `site.js`/`templates.js` pure so they're unit-testable.
+- **Keep it minimal.** The owner prefers the least code that does the job. Don't add features
+  (pagination, RSS, dev server, image copying) unless asked.
+- **Ask before implementing** anything non-trivial or ambiguous. Plan first, then confirm.
+- **Escape everything** from `data.json` with `escapeHtml`. Markdown bodies are trusted (owner-written) and
+  rendered by `marked` unescaped.
+- Dates are `YYYY-MM-DD` strings and are formatted in UTC so the day never shifts.
+- URLs are clean: links and canonical/og URLs never end in `.html` (`posts/x`, `tags`, home is the
+  folder itself). Files are still written as `*.html`; the host (Cloudflare, `npm run dev`) maps
+  `/x` to `x.html`, so `dist/` does NOT work opened from disk.
+- Links between pages are relative (`root` = `"./"` or `"../"`).
+  Exception: `404.html` uses root-absolute links (the pathname of `site.url`) because hosts serve it
+  at any depth; it's `noindex` with no canonical.
+  Canonical/og URLs are absolute, built from `site.url`.
+
+## Design constraints (from spec/)
+
+- System font stacks only (no web fonts). Minimal / zero JS (currently none).
+- One column, max 750px. Traditional post format: **title, then date**, summary, tag chips.
+- No pagination: every post is on the home page; each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
+- Accessibility first: skip link, visible focus, `aria-current` nav, labelled tag lists,
+  `<time datetime>`, a visually-hidden `<h1>` on pages without a visible one, AA contrast,
+  light + dark via `light-dark()` and `prefers-color-scheme`.
+
+## Environment notes
+
+- Dev machine is WSL2. Run `npm run dev`, then open http://localhost:8080 in Chrome on Windows
+  (WSL2 forwards localhost).
+- Git repo: https://github.com/Tom-Millard/i-cast-fireball.com (branch `main`). Never commit `.env`.
+- Deploys go to Cloudflare Workers (`work-journal`, https://i-cast-fireball.com, custom domain in wrangler.jsonc).
+  Wrangler reads `CLOUDFLARE_API_TOKEN` from `.env` automatically. Never print or commit `.env`.

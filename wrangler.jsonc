@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "work-journal",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": false, // one address only: no duplicate copy at *.workers.dev
+  // Serves the site on the domain (zone is in this Cloudflare account; DNS is managed by Cloudflare).
+  "routes": [{ "pattern": "i-cast-fireball.com", "custom_domain": true }],
+  "assets": {
+    // Built by `npm run build`. Clean URLs: /posts/x serves posts/x.html and
+    // /posts/x.html redirects to /posts/x. Unknown paths get 404.html.
+    // src/serve.js (`npm run dev`) copies these rules locally; keep them in step.
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

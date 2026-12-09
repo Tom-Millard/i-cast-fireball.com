@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracked down the flaky checkout test · Work journal</title>
+  <meta name="description" content="The checkout test failed only when the run crossed midnight UTC.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-head">
+      <a class="site-name" href="index.html">Work journal</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Journal</a></li>
+          <li><a href="tags.html">Tags</a></li>
+          <li><a href="feed.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-head">
+          <h1>Tracked down the flaky checkout test</h1>
+          <time class="stamp" datetime="2026-12-09T15:40+00:00">9 December 2026, 15:40</time>
+          <ul class="tags" aria-label="Tags">
+            <li><a href="tags/testing.html">testing</a></li>
+            <li><a href="tags/debugging.html">debugging</a></li>
+            <li><a href="tags/checkout.html">checkout</a></li>
+          </ul>
+        </header>
+
+        <p>The <code>checkout totals</code> suite had been failing about one run in thirty for a fortnight. Re-running always fixed it, so it kept getting ignored.</p>
+
+        <h2>What was going on</h2>
+        <p>The failures all came from the nightly run. The fixture built its “order date” like this:</p>
+<pre><code>const today = new Date().toISOString().slice(0, 10);</code></pre>
+        <p><code>toISOString()</code> is always UTC. When the suite started just before midnight and reached this test just after it, the order date and the expected date were a day apart, and the promo rule for “today only” stopped matching.</p>
+
+        <h2>The fix</h2>
+        <ul>
+          <li>Inject a fixed clock into the fixture instead of reading the system time.</li>
+          <li>Build local dates from the clock’s year, month and day, never from an ISO string.</li>
+          <li>Added a test that runs the rule either side of midnight.</li>
+        </ul>
+
+        <h2>Steps</h2>
+        <ol>
+          <li>Pulled the last 30 CI failures. All happened within a few minutes of midnight UTC.</li>
+          <li>Reproduced locally with <code>faketime</code>.</li>
+          <li>Fixed clock in, new edge-case test added.</li>
+          <li>200 runs green. PR up for review.</li>
+        </ol>
+
+        <blockquote>
+          <p>Next time a test is “just flaky”, check the clock first.</p>
+        </blockquote>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <p>Written by hand, one entry at a time.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "site": {
+    "title": "Work journal",
+    "url": "https://i-cast-fireball.com",
+    "description": "A day-to-day log of what I worked on.",
+    "lang": "en-GB"
+  },
+  "posts": {
+    "2026-12-09-description": {
+      "title": "Lorem ipsum dolor sit amet",
+      "summary": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. A longer description for search engines and link previews.",
+      "tags": ["testing", "debugging"]
+    },
+    "2026-12-09-sed-ut-perspiciatis": {
+      "title": "Sed ut perspiciatis unde omnis",
+      "summary": "Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae.",
+      "tags": ["pairing", "search"]
+    },
+    "2026-12-08-neque-porro": {
+      "title": "Neque porro quisquam est",
+      "summary": "Qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi.",
+      "tags": ["accessibility", "frontend"]
+    },
+    "2026-12-08-at-vero-eos": {
+      "title": "At vero eos et accusamus",
+      "summary": "Et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.",
+      "tags": ["writing", "performance"]
+    },
+    "2026-12-07-nam-libero": {
+      "title": "Nam libero tempore",
+      "summary": "Cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere.",
+      "tags": ["planning", "meetings"]
+    },
+    "2026-12-04-quis-autem": {
+      "title": "Quis autem vel eum iure",
+      "summary": "Reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem.",
+      "tags": ["meetings", "testing"]
+    }
+  }
+}

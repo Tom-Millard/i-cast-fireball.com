@@ -1,0 +1,22 @@
+{
+  "site": {
+    "title": "Test journal",
+    "url": "https://example.test",
+    "description": "A journal used by the tests.",
+    "lang": "en-GB"
+  },
+  "posts": {
+    "2026-12-08-older-post": {
+      "title": "Older post",
+      "summary": "The older one.",
+      "tags": ["planning", "Front End"]
+    },
+    "2026-12-09-newer-post": {
+      "title": "Newer <post> & things",
+      "summary": "The newer one.",
+      "description": "Custom description for search and social.",
+      "image": "images/newer.png",
+      "tags": ["planning", "testing"]
+    }
+  }
+}

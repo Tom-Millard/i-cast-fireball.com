@@ -1,0 +1,135 @@
+# Work journal
+
+A small, fast, accessible blog for logging day-to-day work. You write posts in Markdown,
+describe them in `data.json`, and a short Node script turns them into a plain HTML site in `dist/`.
+The pages use system fonts, need no JavaScript, and work in light and dark mode.
+
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 20 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open <http://localhost:8080>. `npm run dev` builds the site and serves it the way Cloudflare
+does, with clean URLs like `/posts/2026-12-10-fixed-the-login-bug` (no `.html`). Opening the files
+straight from disk won't work, because links don't include `.html`. After editing, stop the server
+(Ctrl+C) and run `npm run dev` again.
+
+## Writing a post
+
+1. **Create the Markdown file** in `posts/`, named with the date and a short name:
+
+   ```
+   posts/2026-12-10-fixed-the-login-bug.md
+   ```
+
+   The date in the filename is the post's date. The file holds just the body of the post,
+   written in normal Markdown. Don't add a title, because it comes from `data.json`.
+
+2. **Describe it in `data.json`** under `posts`, using the filename without `.md` as the key:
+
+   ```json
+   "2026-12-10-fixed-the-login-bug": {
+     "title": "Fixed the login bug",
+     "summary": "One or two sentences shown on the home page and tag pages.",
+     "tags": ["debugging", "auth"]
+   }
+   ```
+
+3. **Build:** `npm run build`.
+
+If a post is missing from `data.json` (or `data.json` lists a post that doesn't exist), the build
+stops and tells you which one. Your existing `dist/` is left untouched.
+
+## data.json reference
+
+```json
+{
+  "site": {
+    "title": "Work journal",
+    "url": "https://example.com",
+    "description": "Used for the home page's search and link previews.",
+    "lang": "en-GB"
+  },
+  "posts": { "...": "one entry per post, as above" }
+}
+```
+
+| Post field | Required | Used for |
+|---|---|---|
+| `title` | yes | Page heading, browser tab, link previews |
+| `summary` | yes | Text under the title on the home and tag pages |
+| `tags` | yes | Tag links, and a page for each tag. Can be an empty list. |
+| `description` | no | Search results and LinkedIn/social previews. Defaults to `summary`. |
+| `image` | no | Picture for social previews (`og:image`). A full URL, or a path on your site. |
+
+Set `site.url` to your real address. It's used for canonical links and social previews.
+
+**Tags:** `Front End` and `front end` count as the same tag and share the page `/tags/front-end`.
+Tags that would clash on one page (like `C++` and `C#`) stop the build so you can rename one.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run build` | Build the site into `dist/` |
+| `npm test` | Run the tests |
+| `npm run test:watch` | Re-run tests when files change |
+| `npm run clean` | Delete `dist/` |
+| `npm run dev` | Build, then serve the site at <http://localhost:8080> (set `PORT` to change it) |
+| `npm run deploy` | Test, build and publish to Cloudflare Workers |
+
+## What gets built
+
+```
+dist/
+  index.html            every post, newest first
+  posts/<slug>.html     one page per post
+  tags.html             all tags A to Z, with counts
+  tags/<tag>.html       one page per tag
+  404.html              "Page not found", served by your host for broken links
+  style.css
+```
+
+`dist/` is a plain static site, but links leave off `.html`, so the host must serve `posts/x.html`
+at `/posts/x`. Cloudflare and `npm run dev` do; most static hosts (Netlify, GitHub Pages) do too.
+`404.html` is shown for missing pages; its links start from the root of `site.url`.
+Don't edit files in `dist/`; they're replaced on every build.
+
+## Deploying to Cloudflare
+
+The site is hosted on Cloudflare Workers (config in `wrangler.jsonc`).
+
+1. Put a Cloudflare API token in `.env` (it's git-ignored):
+
+   ```
+   CLOUDFLARE_API_TOKEN=...
+   ```
+
+   Create it at <https://dash.cloudflare.com/profile/api-tokens> with the
+   **Edit Cloudflare Workers** template.
+2. Run `npm run deploy`. It runs the tests, builds `dist/`, and uploads it. If the tests or the
+   build fail, nothing is deployed.
+
+The live site is at <https://i-cast-fireball.com>. Pages are served at clean URLs
+(`/posts/x`); old `.html` addresses redirect to them, and unknown paths get `404.html`. `site.url` in
+`data.json` must match this address.
+
+## Project layout
+
+```
+posts/        your Markdown posts
+data.json     site settings and post details
+src/          the generator and dev server (src/assets/style.css is the stylesheet to edit)
+test/         tests (Node's built-in test runner)
+spec/         the original HTML design mock-up, kept for reference
+```
+
+## Not included (yet)
+
+- An RSS feed
+- Pagination, so every post goes on the home page
+- Copying images into `dist/`. Put images wherever your host serves them and reference them by path or URL.
