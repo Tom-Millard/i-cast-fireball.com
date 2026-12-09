@@ -1,0 +1,15 @@
+# Weekly PRs to update npm packages and the SHA-pinned GitHub Actions.
+# Each one goes through CI like any other PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-dependencies:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

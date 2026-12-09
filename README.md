@@ -6,7 +6,7 @@ The pages use system fonts, need no JavaScript, and work in light and dark mode.
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) 20 or newer.
+You need [Node.js](https://nodejs.org/) 22 or newer.
 
 ```sh
 npm install
@@ -77,10 +77,13 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 |---|---|
 | `npm run build` | Build the site into `dist/` |
 | `npm test` | Run the tests |
+| `npm run lint` | Check the code with ESLint |
+| `npm run audit` | Check dependencies for known vulnerabilities |
+| `npm run check` | Lint, test and build: what CI runs. Do this before opening a PR |
 | `npm run test:watch` | Re-run tests when files change |
 | `npm run clean` | Delete `dist/` |
 | `npm run dev` | Build, then serve the site at <http://localhost:8080> (set `PORT` to change it) |
-| `npm run deploy` | Test, build and publish to Cloudflare Workers |
+| `npm run deploy` | Lint, test, build and publish to Cloudflare Workers |
 
 ## What gets built
 
@@ -118,6 +121,19 @@ The live site is at <https://i-cast-fireball.com>. Pages are served at clean URL
 (`/posts/x`); old `.html` addresses redirect to them, and unknown paths get `404.html`. `site.url` in
 `data.json` must match this address.
 
+## Changes and CI
+
+`main` is protected: changes go in through a pull request, and the PR can only be merged once
+the **CI passed** check is green. CI (`.github/workflows/ci.yml`) runs on every PR into `main`:
+
+- **Lint**: ESLint.
+- **Tests**: `npm test` and a real `npm run build`, on Node 22 and 24.
+- **Security**: `npm audit`, npm registry signature checks, dependency review of the PR's changes,
+  and CodeQL code scanning.
+
+It also runs weekly to catch newly published vulnerabilities, and Dependabot opens weekly PRs to
+update dependencies.
+
 ## Project layout
 
 ```
@@ -125,6 +141,7 @@ posts/        your Markdown posts
 data.json     site settings and post details
 src/          the generator and dev server (src/assets/style.css is the stylesheet to edit)
 test/         tests (Node's built-in test runner)
+.github/      CI workflow, Dependabot config, and the branch protection ruleset for main
 spec/         the original HTML design mock-up, kept for reference
 ```
 

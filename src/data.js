@@ -10,7 +10,7 @@ export async function loadData(file) {
   try {
     data = JSON.parse(text);
   } catch (err) {
-    throw new Error(`${file} is not valid JSON: ${err.message}`);
+    throw new Error(`${file} is not valid JSON: ${err.message}`, { cause: err });
   }
   if (!isObject(data)) throw new Error(`${file} must be a JSON object with "site" and "posts"`);
   if (data.posts !== undefined && !isObject(data.posts)) {
