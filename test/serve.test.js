@@ -91,3 +91,34 @@ test('never serves files outside the site folder', async () => {
   assert.equal(res.status, 404);
   assert.notEqual(await res.text(), 'secret');
 });
+
+test('a malformed URL is a 400, not a crash', async () => {
+  const res = await get('/%E0%A4%A');
+  assert.equal(res.status, 400);
+});
+
+test('without a 404.html, unknown paths get a plain 404', async () => {
+  const empty = await mkdtemp(join(tmpdir(), 'serve-empty-'));
+  const bare = createServer(empty);
+  await new Promise((r) => bare.listen(0, '127.0.0.1', r));
+  try {
+    const res = await fetch(`http://127.0.0.1:${bare.address().port}/nope`);
+    assert.equal(res.status, 404);
+    assert.equal(await res.text(), 'Not found');
+  } finally {
+    bare.close();
+    await rm(empty, { recursive: true, force: true });
+  }
+});
+
+test('a folder path without a trailing slash is a 404 (not a file)', async () => {
+  const res = await get('/posts');
+  assert.equal(res.status, 404);
+});
+
+test('files with an unknown extension are served as octet-stream', async () => {
+  await writeFile(join(dir, 'notes.xyz'), 'data');
+  const res = await get('/notes.xyz');
+  assert.equal(res.headers.get('content-type'), 'application/octet-stream');
+  assert.equal(await res.text(), 'data');
+});

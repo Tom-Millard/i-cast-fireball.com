@@ -110,3 +110,12 @@ test('checkSite requires a title and a full url', async () => {
   assert.throws(() => checkSite({ title: 'J', url: 'example.com' }), /site\.url/);
   assert.throws(() => checkSite(undefined), /site\.title/);
 });
+
+test('mergePosts fails when a post entry is not an object', () => {
+  assert.throws(() => mergePosts([post('2026-12-09-a')], { posts: { '2026-12-09-a': 'oops' } }), /must be a JSON object/);
+});
+
+test('mergePosts treats a missing "posts" as no entries', () => {
+  assert.deepEqual(mergePosts([], {}), []);
+  assert.throws(() => mergePosts([post('2026-12-09-a')], {}), /2026-12-09-a/);
+});

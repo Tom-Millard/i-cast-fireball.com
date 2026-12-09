@@ -66,6 +66,9 @@ export function createServer(dir) {
   });
 }
 
+// Command-line entry point. Excluded from coverage: it only wires the tested code to
+// the real folders and the console (`npm run dev` runs it), and testing it would touch the real dist/.
+/* node:coverage disable */
 if (import.meta.main) {
   const dist = join(import.meta.dirname, '..', 'dist');
   const port = Number(process.env.PORT) || 8080;
@@ -76,3 +79,4 @@ if (import.meta.main) {
     })
     .listen(port, '127.0.0.1', () => console.log(`Serving ${dist} at http://localhost:${port}`));
 }
+/* node:coverage enable */

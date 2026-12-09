@@ -78,3 +78,9 @@ test('layout marks the current nav item', () => {
   assert.match(html, /<a href="\.\/tags" aria-current="page">Tags<\/a>/);
   assert.doesNotMatch(html, /<a href="\.\/" aria-current/);
 });
+
+test('layout falls back to lang "en" and an empty description when none is set', () => {
+  const html = layout({ site: { title: 'J', url: 'https://example.test' }, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<meta name="description" content="">/);
+});

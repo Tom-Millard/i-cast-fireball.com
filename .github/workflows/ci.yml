@@ -54,7 +54,21 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - name: Tests with coverage (fails below 100% lines, branches or functions)
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee test-output.txt
+      - name: Coverage report (shown on the run's Summary page)
+        if: ${{ !cancelled() && hashFiles('test-output.txt') != '' }}
+        run: |
+          {
+            echo '## Code coverage (minimum 100% lines, branches and functions)'
+            echo
+            sed -n '/start of coverage report/,/end of coverage report/p' test-output.txt \
+              | sed 's/^ℹ //' | grep '|' \
+              | awk -F'|' 'NR==1 { print "|" $0 "|"; s="|"; for (i=1;i<=NF;i++) s=s "---|"; print s; next } { print "|" $0 "|" }'
+            grep -h 'does not meet threshold' test-output.txt | sed 's/^ℹ Error: /\n**Below threshold:** /' || true
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Build the real site (validates posts/ and data.json)
         run: npm run build
 
