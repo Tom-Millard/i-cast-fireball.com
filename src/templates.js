@@ -76,7 +76,6 @@ export function layout({ site, title, description, path, root, body, current, ar
       <a class="site-name" href="${root}">${e(site.title)}</a>
       <nav aria-label="Main">
         <ul>
-          ${nav('', 'Journal', 'journal')}
           ${nav('tags', 'Tags', 'tags')}
         </ul>
       </nav>
@@ -85,10 +84,6 @@ export function layout({ site, title, description, path, root, body, current, ar
     <main id="main">
 ${body}
     </main>
-
-    <footer class="site-foot">
-      <p>Written by hand, one entry at a time.</p>
-    </footer>
   </div>
 </body>
 </html>
