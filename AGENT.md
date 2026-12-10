@@ -57,6 +57,8 @@ test/           one *.test.js per src module + build.test.js (whole-site, temp d
 test/fixtures/  small posts/ + data.json used by tests
 .claude/agents/post-reviewer.md  proofreading subagent for posts (spelling, grammar slips, tags;
                 keeps the author's voice). .claude/skills/review-post/ runs it as `/review-post`.
+sandbox/        the owner's experiments, published as-is at /sandbox/ (dotfiles excluded). Ignore it:
+                don't lint, test, review or edit anything in it. ESLint and CodeQL skip it.
 spec/           the original hand-made HTML design. Reference only; never edited by the build.
 dist/           generated output. Never edit by hand; it's git-ignored.
 ```

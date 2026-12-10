@@ -1,5 +1,6 @@
-import { mkdir, writeFile, rm, copyFile, rename } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { mkdir, writeFile, rm, copyFile, cp, rename } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
 import { readPosts } from './posts.js';
 import { loadData, mergePosts, checkSite } from './data.js';
 import { buildPages } from './site.js';
@@ -17,6 +18,7 @@ export async function build({
   dataFile = join(root, 'data.json'),
   outDir = join(root, 'dist'),
   assetsDir = join(here, 'assets'),
+  sandboxDir = join(root, 'sandbox'),
 } = {}) {
   const data = await loadData(dataFile);
   const posts = mergePosts(await readPosts(postsDir), data);
@@ -31,6 +33,10 @@ export async function build({
       await writeFile(file, html);
     }
     await copyFile(join(assetsDir, 'style.css'), join(tmpDir, 'style.css'));
+    // sandbox/ is published untouched (experiments; not linted or tested). Dotfiles stay private.
+    if (existsSync(sandboxDir)) {
+      await cp(sandboxDir, join(tmpDir, 'sandbox'), { recursive: true, filter: (src) => !basename(src).startsWith('.') });
+    }
     await rm(outDir, { recursive: true, force: true });
     await rename(tmpDir, outDir);
   } catch (err) {
