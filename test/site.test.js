@@ -52,13 +52,13 @@ test('tag index lists tags A to Z with counts and links to each tag page', () =>
   assert.match(html, /<span class="count">1<span class="visually-hidden"> entry<\/span>/);
 });
 
-test('tag page lists only that tag’s posts', () => {
+test('tag page lists only that tag’s posts, each in full', () => {
   const html = pages['tags/front-end.html'];
   assert.match(html, /<h1 class="page-title">#Front End<\/h1>/);
   assert.match(html, /2026-12-09-b/);
   assert.doesNotMatch(html, /2026-12-08-a/);
-  assert.match(html, /<p>S<\/p>/);
-  assert.doesNotMatch(html, /Lorem/);
+  assert.match(html, /<div class="post">\n<p>Lorem <em>ipsum<\/em>\.<\/p>/);
+  assert.doesNotMatch(html, /<p>S<\/p>/);
 });
 
 test('404 page says the page was not found and links home with root-absolute URLs', () => {

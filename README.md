@@ -34,7 +34,7 @@ straight from disk won't work, because links don't include `.html`. After editin
    ```json
    "2026-12-10-fixed-the-login-bug": {
      "title": "Fixed the login bug",
-     "summary": "One or two sentences shown on the home page and tag pages.",
+     "summary": "One or two sentences for search results and link previews.",
      "tags": ["debugging", "auth"]
    }
    ```
@@ -66,7 +66,7 @@ stops and tells you which one. Your existing `dist/` is left untouched.
 | Post field | Required | Used for |
 |---|---|---|
 | `title` | yes | Page heading, browser tab, link previews |
-| `summary` | yes | Text under the title on tag pages (the home page shows the whole post) |
+| `summary` | yes | Search results and link previews when there's no `description` (pages show the whole post) |
 | `tags` | yes | Tag links, and a page for each tag. Can be an empty list. |
 | `description` | no | Search results and LinkedIn/social previews. Defaults to `summary`. |
 | `image` | no | Picture for social previews (`og:image`). A full URL, or a path on your site. |

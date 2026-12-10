@@ -22,11 +22,12 @@ export const tagList = (tags, root) =>
     .map((t) => `<li><a href="${root}tags/${tagSlug(t)}">${escapeHtml(t)}</a></li>`)
     .join('')}</ul>`;
 
-/** A post in a list. Shows the summary, or `body` (the post's rendered HTML) when given. */
+/** A post in a list (home and tag pages), shown in full: `body` is the post's rendered HTML. */
 export const postCard = (post, root, body) => `      <article class="entry">
         <h2><a href="${root}posts/${post.slug}">${escapeHtml(post.title)}</a></h2>
         ${stamp(post.date)}
-        ${body ? `<div class="post">\n${body}</div>` : `<p>${escapeHtml(post.summary)}</p>`}
+        <div class="post">
+${body}</div>
         ${tagList(post.tags, root)}
       </article>`;
 

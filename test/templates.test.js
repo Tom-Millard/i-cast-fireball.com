@@ -22,17 +22,18 @@ test('tagSlug makes tags safe for filenames and URLs', () => {
   assert.equal(tagSlug('C++ / Rust!'), 'c-rust');
 });
 
-test('postCard renders title, then date, then summary and tag links', () => {
-  const html = postCard(post, './');
+test('postCard renders title, then date, then the post body and tag links', () => {
+  const html = postCard(post, './', '<p>Body</p>\n');
   assert.match(html, /<h2><a href="\.\/posts\/2026-12-09-a">A &amp; &lt;b&gt;<\/a><\/h2>/);
   assert.match(html, /<time class="stamp" datetime="2026-12-09">9 December 2026<\/time>/);
   assert.ok(html.indexOf('<h2>') < html.indexOf('<time'), 'title comes before the date');
-  assert.match(html, /<p>Sum &lt;i&gt;<\/p>/);
+  assert.match(html, /<div class="post">\n<p>Body<\/p>\n<\/div>/);
+  assert.doesNotMatch(html, /Sum/);
   assert.match(html, /<a href="\.\/tags\/front-end">Front End<\/a>/);
 });
 
 test('postCard prefixes links with root for pages in sub-folders', () => {
-  const html = postCard(post, '../');
+  const html = postCard(post, '../', '');
   assert.match(html, /href="\.\.\/posts\/2026-12-09-a"/);
   assert.match(html, /href="\.\.\/tags\/testing"/);
 });
