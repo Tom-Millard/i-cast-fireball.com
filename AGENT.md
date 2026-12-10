@@ -116,7 +116,7 @@ The key is the post's filename without `.md`. The date comes from the filename o
 
 - System font stacks only (no web fonts). Minimal / zero JS (currently none).
 - One column, max 750px. Traditional post format: **title, then date**, summary, tag chips.
-- No pagination: every post is on the home page; each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
+- No pagination: every post is on the home page, in full (tag pages show summaries); each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
 - Accessibility first: skip link, visible focus, `aria-current` nav, labelled tag lists,
   `<time datetime>`, a visually-hidden `<h1>` on pages without a visible one, AA contrast,
   light + dark via `light-dark()` and `prefers-color-scheme`.

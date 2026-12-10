@@ -29,6 +29,13 @@ test('home page lists every post newest first, with no pagination', () => {
   assert.match(html, /<h1 class="visually-hidden">/);
 });
 
+test('home page shows each post in full, not its summary', () => {
+  const html = pages['index.html'];
+  assert.match(html, /<div class="post">\n<p>Lorem <em>ipsum<\/em>\.<\/p>/);
+  assert.doesNotMatch(html, /<p>S<\/p>/);
+  assert.match(html, /<a href="\.\/posts\/2026-12-09-b">/);
+});
+
 test('post page renders the markdown body under title, date and tags', () => {
   const html = pages['posts/2026-12-09-b.html'];
   assert.match(html, /<h1>Title 2026-12-09-b<\/h1>/);
@@ -50,6 +57,8 @@ test('tag page lists only that tag’s posts', () => {
   assert.match(html, /<h1 class="page-title">#Front End<\/h1>/);
   assert.match(html, /2026-12-09-b/);
   assert.doesNotMatch(html, /2026-12-08-a/);
+  assert.match(html, /<p>S<\/p>/);
+  assert.doesNotMatch(html, /Lorem/);
 });
 
 test('404 page says the page was not found and links home with root-absolute URLs', () => {

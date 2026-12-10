@@ -66,7 +66,7 @@ stops and tells you which one. Your existing `dist/` is left untouched.
 | Post field | Required | Used for |
 |---|---|---|
 | `title` | yes | Page heading, browser tab, link previews |
-| `summary` | yes | Text under the title on the home and tag pages |
+| `summary` | yes | Text under the title on tag pages (the home page shows the whole post) |
 | `tags` | yes | Tag links, and a page for each tag. Can be an empty list. |
 | `description` | no | Search results and LinkedIn/social previews. Defaults to `summary`. |
 | `image` | no | Picture for social previews (`og:image`). A full URL, or a path on your site. |
@@ -95,7 +95,7 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 
 ```
 dist/
-  index.html            every post, newest first
+  index.html            every post in full, newest first
   posts/<slug>.html     one page per post
   tags.html             all tags A to Z, with counts
   tags/<tag>.html       one page per tag

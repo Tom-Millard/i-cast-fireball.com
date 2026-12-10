@@ -10,7 +10,7 @@ export function buildPages(posts, site) {
 
   page('index.html', {
     root: './',
-    body: ['      <h1 class="visually-hidden">All entries</h1>', ...posts.map((p) => postCard(p, './'))].join('\n'),
+    body: ['      <h1 class="visually-hidden">All entries</h1>', ...posts.map((p) => postCard(p, './', marked.parse(p.markdown)))].join('\n'),
   });
 
   for (const p of posts) {
