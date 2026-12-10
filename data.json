@@ -5,5 +5,15 @@
     "description": "A day-to-day log of what I worked on.",
     "lang": "en-GB"
   },
-  "posts": {}
+  "posts": {
+    "2026-12-09-new-blog-who-dis": {
+      "title": "New Blog Who Dis",
+      "summary": "Why I started this blog, and how AI has changed my job as a software developer.",
+      "tags": [
+        "ai",
+        "claude",
+        "career"
+      ]
+    }
+  }
 }
