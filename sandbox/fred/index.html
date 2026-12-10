@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Fishing!</title>
+  <!-- This line loads the colours and styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The top bar with the score -->
+  <header>
+    <h1>🎣 Cat Fishing! 🐟</h1>
+    <div class="scores">
+      <div class="box">Points <span id="score">0</span></div>
+      <div class="box">Level <span id="level">1</span></div>
+    </div>
+  </header>
+
+  <!-- The big play area where the cats walk around -->
+  <main id="field"></main>
+
+  <!-- The big message that pops up when you go up a level -->
+  <div id="banner"></div>
+
+  <!-- The start screen -->
+  <div id="start-screen">
+    <div class="start-card">
+      <div class="big-cat">😺</div>
+      <h2>Catch the cats!</h2>
+      <p>Click a cat to get <b>5 points</b>.</p>
+      <p>Every <b>75 points</b> the cats get <b>FASTER!</b></p>
+      <p>Black cats 🐈‍⬛ are worth <b>20</b> but run away after <b>30 seconds!</b></p>
+      <p>Finish a level for a <b>BONUS black cat explosion!</b> 💥</p>
+      <p>Get to <b>level 10</b> as fast as you can! ⏱️</p>
+      <button id="start-btn" type="button">Start fishing! 🎣</button>
+    </div>
+  </div>
+
+  <!-- The end screen, when you get to level 10 -->
+  <div id="end-screen" class="hidden">
+    <div class="start-card">
+      <div class="trophy">🏆</div>
+      <h2>You did it! 🎉</h2>
+      <p>You got to level 10 in</p>
+      <p class="your-time" id="your-time">0:00</p>
+      <p id="new-best" class="hidden">NEW BEST TIME! ⭐</p>
+      <p>Best time: <b id="best-time">0:00</b></p>
+      <button id="again-btn" type="button">Play again! 🎣</button>
+    </div>
+  </div>
+
+  <!-- This line loads the game code -->
+  <script src="game.js"></script>
+</body>
+</html>

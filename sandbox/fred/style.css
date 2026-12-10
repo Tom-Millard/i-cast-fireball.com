@@ -1,0 +1,372 @@
+/* ===== Colours! Change these to change the whole game ===== */
+:root {
+  --yellow: #FFD60A;
+  --light-yellow: #FFF3B0;
+  --orange: #FF8C00;
+  --pink: #FF4FA3;
+  --purple: #5B2A86;
+  --blue: #1E90FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--yellow);
+  color: var(--purple);
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Segoe UI", sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== Top bar ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  background: var(--yellow);
+  border-bottom: 8px solid var(--orange);
+}
+
+h1 {
+  margin: 0;
+  font-size: 48px;
+  text-shadow: 3px 3px 0 var(--orange);
+}
+
+.scores {
+  display: flex;
+  gap: 12px;
+}
+
+.box {
+  background: white;
+  border: 5px solid var(--purple);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.box span {
+  color: var(--pink);
+  font-size: 34px;
+}
+
+/* ===== Play area ===== */
+#field {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--light-yellow);
+  background-image: radial-gradient(var(--yellow) 12px, transparent 13px);
+  background-size: 70px 70px;
+  /* A fish for the mouse pointer! The "6 32" is the spot that clicks: the fish's nose */
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><text x='0' y='52' font-size='52'>🐟</text></svg>") 6 32, pointer;
+  touch-action: none;
+}
+
+/* ===== Cats ===== */
+.cat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 90px;
+  height: 90px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 72px;
+  line-height: 90px;
+  text-align: center;
+  cursor: inherit;
+  touch-action: none;
+  will-change: transform;
+}
+
+.cat .flip {
+  display: block;
+}
+
+.cat .face {
+  display: block;
+  animation: walk 0.4s ease-in-out infinite alternate;
+}
+
+/* The little bounce when cats walk */
+@keyframes walk {
+  from { transform: translateY(0) rotate(-6deg); }
+  to   { transform: translateY(-8px) rotate(6deg); }
+}
+
+/* What happens when you catch a cat */
+.cat.caught .face {
+  animation: caught 0.5s ease-in forwards;
+}
+
+@keyframes caught {
+  0%   { transform: scale(1) rotate(0deg); opacity: 1; }
+  40%  { transform: scale(1.6) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(720deg); opacity: 0; }
+}
+
+/* The countdown bubble on black cats */
+.cat .timer {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 4px;
+  border: 4px solid var(--purple);
+  border-radius: 999px;
+  background: white;
+  color: var(--purple);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 30px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Last 5 seconds: the timer goes red and wobbles */
+.cat .timer.hurry {
+  background: #FF0000;
+  border-color: white;
+  color: white;
+  animation: hurry 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes hurry {
+  from { transform: scale(1); }
+  to   { transform: scale(1.3); }
+}
+
+.cat.caught .timer {
+  display: none;
+}
+
+/* A black cat that ran away zooms off and vanishes */
+.cat.ran-away .face {
+  animation: ran-away 0.5s ease-in forwards;
+}
+
+@keyframes ran-away {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to   { transform: translateY(-120px) scale(0.3); opacity: 0; }
+}
+
+/* The "+10" that floats up */
+.pop {
+  position: absolute;
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 white;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: float-up 0.9s ease-out forwards;
+}
+
+@keyframes float-up {
+  from { opacity: 1; margin-top: 0; }
+  to   { opacity: 0; margin-top: -90px; }
+}
+
+/* Rainbow "+20" for black cats */
+.pop.rainbow-text {
+  font-size: 60px;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(90deg, #FF0000, #FF8C00, #FFD60A, #00C853, #1E90FF, #5B2A86, #C51DFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 2px white;
+}
+
+/* ===== Rainbow explosion (black cats) ===== */
+.spark {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: spark 0.8s ease-out forwards;
+}
+
+@keyframes spark {
+  from {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.big-rainbow {
+  position: absolute;
+  font-size: 120px;
+  line-height: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: big-rainbow 0.9s ease-out forwards;
+}
+
+@keyframes big-rainbow {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 1; }
+  40%  { transform: translate(-50%, -50%) scale(1.4) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.8) rotate(10deg); opacity: 0; }
+}
+
+/* ===== Level up message ===== */
+#banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: var(--pink);
+  color: white;
+  border: 8px solid white;
+  border-radius: 30px;
+  padding: 20px 40px;
+  font-size: 60px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#banner small {
+  display: block;
+  font-size: 32px;
+}
+
+#banner.show {
+  animation: banner 1.8s ease-in-out forwards;
+}
+
+@keyframes banner {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(-10deg); }
+  15%  { transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+  25%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  85%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(10deg); }
+}
+
+/* ===== Start screen ===== */
+#start-screen,
+#end-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 214, 10, 0.9);
+  z-index: 20;
+}
+
+#start-screen.hidden,
+#end-screen.hidden {
+  display: none;
+}
+
+.start-card {
+  background: white;
+  border: 10px solid var(--orange);
+  border-radius: 40px;
+  padding: 30px 50px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.start-card h2 {
+  margin: 0 0 10px;
+  font-size: 56px;
+  color: var(--pink);
+}
+
+.start-card p {
+  margin: 8px 0;
+}
+
+.big-cat {
+  font-size: 110px;
+  animation: walk 0.5s ease-in-out infinite alternate;
+}
+
+#start-btn,
+#again-btn {
+  margin-top: 20px;
+  padding: 16px 40px;
+  font-family: inherit;
+  font-size: 40px;
+  font-weight: bold;
+  color: var(--purple);
+  background: var(--yellow);
+  border: 6px solid var(--purple);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 var(--purple);
+}
+
+#start-btn:hover,
+#again-btn:hover {
+  background: var(--orange);
+}
+
+#start-btn:active,
+#again-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--purple);
+}
+
+/* ===== End screen ===== */
+.trophy {
+  font-size: 110px;
+  animation: walk 0.5s ease-in-out infinite alternate;
+}
+
+.your-time {
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--pink);
+}
+
+#new-best {
+  font-size: 44px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(90deg, #FF0000, #FF8C00, #FFD60A, #00C853, #1E90FF, #5B2A86, #C51DFF);
+  border-radius: 20px;
+  padding: 6px 20px;
+  animation: hurry 0.4s ease-in-out infinite alternate;
+}
+
+#new-best.hidden {
+  display: none;
+}
+
+/* Smaller screens (like a tablet) */
+@media (max-width: 700px) {
+  h1 { font-size: 32px; }
+  .box { font-size: 18px; }
+  .box span { font-size: 24px; }
+  #banner { font-size: 40px; }
+}

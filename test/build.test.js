@@ -52,6 +52,25 @@ test('build fails with a clear message when site.url is missing', async () => {
   );
 });
 
+test('build copies the sandbox folder as-is to sandbox/, leaving out dotfiles', async () => {
+  const outDir = await mkdtemp(join(tmpdir(), 'journal-'));
+  await build({
+    postsDir: join(fixtures, 'posts'), dataFile: join(fixtures, 'data.json'), outDir,
+    sandboxDir: join(fixtures, 'sandbox'),
+  });
+  assert.match(await readFile(join(outDir, 'sandbox/idea/index.html'), 'utf8'), /<p>An idea\.<\/p>/);
+  await assert.rejects(access(join(outDir, 'sandbox/.hidden')));
+});
+
+test('build works without a sandbox folder', async () => {
+  const outDir = await mkdtemp(join(tmpdir(), 'journal-'));
+  await build({
+    postsDir: join(fixtures, 'posts'), dataFile: join(fixtures, 'data.json'), outDir,
+    sandboxDir: join(fixtures, 'no-such-sandbox'),
+  });
+  await assert.rejects(access(join(outDir, 'sandbox')));
+});
+
 test('build leaves the existing site untouched when writing the new one fails', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'journal-'));
   const outDir = join(tmp, 'dist');

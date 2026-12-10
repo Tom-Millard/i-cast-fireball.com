@@ -49,6 +49,12 @@ straight from disk won't work, because links don't include `.html`. After editin
 If a post is missing from `data.json` (or `data.json` lists a post that doesn't exist), the build
 stops and tells you which one. Your existing `dist/` is left untouched.
 
+## Sandbox
+
+Anything you put in `sandbox/` is published as-is at `/sandbox/`: `sandbox/thing/index.html`
+is served at `/sandbox/thing`. It isn't linted, tested or checked, so it's a place for experiments.
+Everything in it is public once deployed, except files whose names start with a dot (like `.env`).
+
 ## data.json reference
 
 ```json
