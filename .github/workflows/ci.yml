@@ -134,7 +134,12 @@ jobs:
   deploy:
     name: Deploy
     needs: ci-passed
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # !cancelled() and the explicit result check are needed: without a status function GitHub adds
+    # success(), which also looks at indirect needs, and Dependency review is always skipped
+    # outside PRs, so Deploy would always be skipped.
+    if: >-
+      !cancelled() && needs.ci-passed.result == 'success' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     environment:
       name: production
