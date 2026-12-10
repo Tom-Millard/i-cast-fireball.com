@@ -80,12 +80,18 @@ test('layout marks the current nav item', () => {
   assert.doesNotMatch(html, /<a href="\.\/" aria-current/);
 });
 
-test('layout has Posts and Tags links in the nav (the site name links home) and no footer', () => {
+test('layout has Posts and Tags links in the nav (the site name links home) and no footer without site.github', () => {
   const html = layout({ site, path: 'index.html', root: './', body: '' });
   assert.match(html, /<li><a href="\.\/posts">Posts<\/a><\/li>\s*<li><a href="\.\/tags">Tags<\/a><\/li>/);
   assert.match(html, /<a class="site-name" href="\.\/">Journal<\/a>/);
   assert.doesNotMatch(html, /<li><a href="\.\/">/);
   assert.doesNotMatch(html, /<footer/);
+});
+
+test('layout puts a GitHub icon link in the footer when site.github is set', () => {
+  const html = layout({ site: { ...site, github: 'https://github.com/someone' }, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<footer class="site-foot">\s*<a href="https:\/\/github\.com\/someone" aria-label="GitHub">\s*<svg [^>]*aria-hidden="true"/);
+  assert.ok(html.indexOf('</main>') < html.indexOf('<footer'), 'footer comes after main');
 });
 
 test('layout falls back to lang "en" and an empty description when none is set', () => {

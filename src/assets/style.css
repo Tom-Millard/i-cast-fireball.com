@@ -127,9 +127,14 @@ blockquote { margin: 1.25rem 0; padding-inline-start: 1rem; border-inline-start:
 .archive a:hover { text-decoration: underline; }
 .archive .stamp { margin: 0; }
 
+/* ---------- footer ---------- */
+.site-foot { display: flex; justify-content: center; margin-top: 2rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.site-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; color: var(--muted); }
+.site-foot a:hover { color: var(--ink); }
+
 /* ---------- print ---------- */
 @media print {
-  .site-head nav, .skip { display: none; }
+  .site-head nav, .skip, .site-foot { display: none; }
   a { color: inherit; }
   body { font-size: 11pt; }
 }

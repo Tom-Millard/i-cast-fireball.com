@@ -57,7 +57,8 @@ stops and tells you which one. Your existing `dist/` is left untouched.
     "title": "Work journal",
     "url": "https://example.com",
     "description": "Used for the home page's search and link previews.",
-    "lang": "en-GB"
+    "lang": "en-GB",
+    "github": "https://github.com/you"
   },
   "posts": { "...": "one entry per post, as above" }
 }
@@ -72,6 +73,7 @@ stops and tells you which one. Your existing `dist/` is left untouched.
 | `image` | no | Picture for social previews (`og:image`). A full URL, or a path on your site. |
 
 Set `site.url` to your real address. It's used for canonical links and social previews.
+`site.github` is optional: when set, a GitHub icon linking to it sits in the middle of the footer.
 
 **Tags:** `Front End` and `front end` count as the same tag and share the page `/tags/front-end`.
 Tags that would clash on one page (like `C++` and `C#`) stop the build so you can rename one.

@@ -65,7 +65,8 @@ dist/           generated output. Never edit by hand; it's git-ignored.
 
 ```json
 {
-  "site": { "title": "…", "url": "https://…", "description": "…", "lang": "en-GB" },
+  "site": { "title": "…", "url": "https://…", "description": "…", "lang": "en-GB",
+            "github": "optional; adds a GitHub icon link in the footer" },
   "posts": {
     "2026-12-09-description": {
       "title": "required", "summary": "required", "tags": ["required", "array"],
