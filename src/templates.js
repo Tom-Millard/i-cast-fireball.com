@@ -78,6 +78,7 @@ export function layout({ site, title, description, path, root, body, current, ar
       <a class="site-name" href="${root}">${e(site.title)}</a>
       <nav aria-label="Main">
         <ul>
+          ${nav('posts', 'Posts', 'posts')}
           ${nav('tags', 'Tags', 'tags')}
         </ul>
       </nav>

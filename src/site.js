@@ -32,6 +32,18 @@ ${marked.parse(p.markdown)}
     });
   }
 
+  page('posts.html', {
+    root: './',
+    title: 'Posts',
+    current: 'posts',
+    body: `      <h1 class="page-title">Posts</h1>
+      <ul class="archive">
+${posts
+  .map((p) => `        <li><a href="./posts/${p.slug}">${escapeHtml(p.title)}</a> ${stamp(p.date)}</li>`)
+  .join('\n')}
+      </ul>`,
+  });
+
   // Group by tag slug so "Front End" and "front end" share one page; first spelling wins.
   const tags = new Map();
   for (const p of posts) {

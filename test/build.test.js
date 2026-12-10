@@ -12,7 +12,7 @@ test('build writes the whole site from posts + data.json into outDir', async () 
   const result = await build({ postsDir: join(fixtures, 'posts'), dataFile: join(fixtures, 'data.json'), outDir });
 
   assert.equal(result.posts, 2);
-  for (const f of ['index.html', '404.html', 'style.css', 'tags.html', 'tags/planning.html', 'tags/front-end.html',
+  for (const f of ['index.html', '404.html', 'style.css', 'posts.html', 'tags.html', 'tags/planning.html', 'tags/front-end.html',
     'posts/2026-12-08-older-post.html', 'posts/2026-12-09-newer-post.html']) {
     await access(join(outDir, f));
   }

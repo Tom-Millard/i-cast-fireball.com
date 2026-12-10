@@ -120,6 +120,13 @@ blockquote { margin: 1.25rem 0; padding-inline-start: 1rem; border-inline-start:
 .tag-index .name { flex: 1; }
 .tag-index .count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* ---------- posts archive ---------- */
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--rule); }
+.archive a { color: var(--ink); text-decoration: none; }
+.archive a:hover { text-decoration: underline; }
+.archive .stamp { margin: 0; }
+
 /* ---------- print ---------- */
 @media print {
   .site-head nav, .skip { display: none; }

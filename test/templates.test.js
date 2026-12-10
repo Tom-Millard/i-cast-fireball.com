@@ -80,8 +80,9 @@ test('layout marks the current nav item', () => {
   assert.doesNotMatch(html, /<a href="\.\/" aria-current/);
 });
 
-test('layout has only a Tags link in the nav (the site name links home) and no footer', () => {
+test('layout has Posts and Tags links in the nav (the site name links home) and no footer', () => {
   const html = layout({ site, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<li><a href="\.\/posts">Posts<\/a><\/li>\s*<li><a href="\.\/tags">Tags<\/a><\/li>/);
   assert.match(html, /<a class="site-name" href="\.\/">Journal<\/a>/);
   assert.doesNotMatch(html, /<li><a href="\.\/">/);
   assert.doesNotMatch(html, /<footer/);

@@ -97,6 +97,7 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 dist/
   index.html            every post in full, newest first
   posts/<slug>.html     one page per post
+  posts.html            every post's title and date, newest first
   tags.html             all tags A to Z, with counts
   tags/<tag>.html       one page per tag
   404.html              "Page not found", served by your host for broken links
