@@ -41,6 +41,11 @@ straight from disk won't work, because links don't include `.html`. After editin
 
 3. **Build:** `npm run build`.
 
+4. **Proofread (optional):** in Claude Code, run `/review-post` (or `/review-post <slug>`). It fixes
+   spelling, typos and clear grammar slips in the post and its `data.json` entry, suggests tags,
+   and lists every change so you can check them with `git diff`. It keeps your wording and tone;
+   anything that would need rewording is suggested, not changed.
+
 If a post is missing from `data.json` (or `data.json` lists a post that doesn't exist), the build
 stops and tells you which one. Your existing `dist/` is left untouched.
 

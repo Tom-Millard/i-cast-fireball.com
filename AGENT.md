@@ -55,6 +55,8 @@ eslint.config.js  lint rules (flat config)
                 them once "CI passed" is green.
 test/           one *.test.js per src module + build.test.js (whole-site, temp dirs)
 test/fixtures/  small posts/ + data.json used by tests
+.claude/agents/post-reviewer.md  proofreading subagent for posts (spelling, grammar slips, tags;
+                keeps the author's voice). .claude/skills/review-post/ runs it as `/review-post`.
 spec/           the original hand-made HTML design. Reference only; never edited by the build.
 dist/           generated output. Never edit by hand; it's git-ignored.
 ```
@@ -86,6 +88,9 @@ The key is the post's filename without `.md`. The date comes from the filename o
   build succeeds.
 
 ## How to work here
+
+- **Proofreading posts:** the owner has dyslexia. Use the `post-reviewer` subagent (`/review-post`)
+  for posts: fix spelling and clear slips only, never reword or restyle their writing.
 
 - **Coverage is 100%** (lines, branches, functions) for `src/`, enforced in CI. Every new line and
   branch needs a test. The only exclusions are the `if (import.meta.main)` command-line blocks in
