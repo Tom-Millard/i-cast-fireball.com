@@ -81,9 +81,17 @@ fail the build, so don't suggest a tag that would clash with an existing one.
 
 ## Check your work
 
-After editing, run `npm run build` to make sure the post and `data.json` still build. If you
-edited `data.json`, make sure it is still valid JSON. If the build fails because of your edit,
-fix or undo it.
+After editing, build with the Node version in `.nvmrc` (older Node versions exit silently
+without building anything):
+
+```sh
+source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run build
+```
+
+The build only worked if it prints `Built N pages from N posts`. If it prints nothing or
+`Build failed: …`, say so in the report and quote the error; never report a build as passing
+without seeing that line. A post with no `data.json` entry fails the build: that isn't your
+doing, just report it. If the build fails because of an edit you made, fix or undo it.
 
 ## Report
 
