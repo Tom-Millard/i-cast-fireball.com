@@ -2,6 +2,7 @@ import { marked } from 'marked';
 import { layout, postCard, stamp, tagList, tagSlug, escapeHtml } from './templates.js';
 
 const plural = (n) => (n === 1 ? 'entry' : 'entries');
+const card = (p, root) => postCard(p, root, marked.parse(p.markdown));
 
 /** posts (newest first, from mergePosts) -> [{ path, html }] for every page of the site. */
 export function buildPages(posts, site) {
@@ -10,7 +11,7 @@ export function buildPages(posts, site) {
 
   page('index.html', {
     root: './',
-    body: ['      <h1 class="visually-hidden">All entries</h1>', ...posts.map((p) => postCard(p, './'))].join('\n'),
+    body: ['      <h1 class="visually-hidden">All entries</h1>', ...posts.map((p) => card(p, './'))].join('\n'),
   });
 
   for (const p of posts) {
@@ -30,6 +31,18 @@ ${marked.parse(p.markdown)}
       </article>`,
     });
   }
+
+  page('posts.html', {
+    root: './',
+    title: 'Posts',
+    current: 'posts',
+    body: `      <h1 class="page-title">Posts</h1>
+      <ul class="archive">
+${posts
+  .map((p) => `        <li><a href="./posts/${p.slug}">${escapeHtml(p.title)}</a> ${stamp(p.date)}</li>`)
+  .join('\n')}
+      </ul>`,
+  });
 
   // Group by tag slug so "Front End" and "front end" share one page; first spelling wins.
   const tags = new Map();
@@ -59,7 +72,7 @@ ${sorted
       root: '../',
       title: `#${t.name}`,
       description: `${t.posts.length} ${plural(t.posts.length)} tagged ${t.name}.`,
-      body: [`      <h1 class="page-title">#${escapeHtml(t.name)}</h1>`, ...t.posts.map((p) => postCard(p, '../'))].join('\n'),
+      body: [`      <h1 class="page-title">#${escapeHtml(t.name)}</h1>`, ...t.posts.map((p) => card(p, '../'))].join('\n'),
     });
   }
 

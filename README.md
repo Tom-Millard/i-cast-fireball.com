@@ -34,12 +34,17 @@ straight from disk won't work, because links don't include `.html`. After editin
    ```json
    "2026-12-10-fixed-the-login-bug": {
      "title": "Fixed the login bug",
-     "summary": "One or two sentences shown on the home page and tag pages.",
+     "summary": "One or two sentences for search results and link previews.",
      "tags": ["debugging", "auth"]
    }
    ```
 
 3. **Build:** `npm run build`.
+
+4. **Proofread (optional):** in Claude Code, run `/review-post` (or `/review-post <slug>`). It fixes
+   spelling, typos and clear grammar slips in the post and its `data.json` entry, suggests tags,
+   and lists every change so you can check them with `git diff`. It keeps your wording and tone;
+   anything that would need rewording is suggested, not changed.
 
 If a post is missing from `data.json` (or `data.json` lists a post that doesn't exist), the build
 stops and tells you which one. Your existing `dist/` is left untouched.
@@ -52,7 +57,8 @@ stops and tells you which one. Your existing `dist/` is left untouched.
     "title": "Work journal",
     "url": "https://example.com",
     "description": "Used for the home page's search and link previews.",
-    "lang": "en-GB"
+    "lang": "en-GB",
+    "github": "https://github.com/you"
   },
   "posts": { "...": "one entry per post, as above" }
 }
@@ -61,12 +67,13 @@ stops and tells you which one. Your existing `dist/` is left untouched.
 | Post field | Required | Used for |
 |---|---|---|
 | `title` | yes | Page heading, browser tab, link previews |
-| `summary` | yes | Text under the title on the home and tag pages |
+| `summary` | yes | Search results and link previews when there's no `description` (pages show the whole post) |
 | `tags` | yes | Tag links, and a page for each tag. Can be an empty list. |
 | `description` | no | Search results and LinkedIn/social previews. Defaults to `summary`. |
 | `image` | no | Picture for social previews (`og:image`). A full URL, or a path on your site. |
 
 Set `site.url` to your real address. It's used for canonical links and social previews.
+`site.github` is optional: when set, a GitHub icon linking to it sits in the middle of the footer.
 
 **Tags:** `Front End` and `front end` count as the same tag and share the page `/tags/front-end`.
 Tags that would clash on one page (like `C++` and `C#`) stop the build so you can rename one.
@@ -90,8 +97,9 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 
 ```
 dist/
-  index.html            every post, newest first
+  index.html            every post in full, newest first
   posts/<slug>.html     one page per post
+  posts.html            every post's title and date, newest first
   tags.html             all tags A to Z, with counts
   tags/<tag>.html       one page per tag
   404.html              "Page not found", served by your host for broken links

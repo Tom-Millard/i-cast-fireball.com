@@ -80,6 +80,7 @@ main { padding-block: 2rem 4rem; }
 .entry h2 a:hover { text-decoration: underline; }
 .stamp { display: block; margin: .25rem 0 .75rem; font-size: .9375rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .entry p { margin: 0 0 .6rem; }
+.entry .post p { margin: .8rem 0; }
 
 /* ---------- tags ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .5rem 0 0; padding: 0; }
@@ -119,9 +120,21 @@ blockquote { margin: 1.25rem 0; padding-inline-start: 1rem; border-inline-start:
 .tag-index .name { flex: 1; }
 .tag-index .count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* ---------- posts archive ---------- */
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--rule); }
+.archive a { color: var(--ink); text-decoration: none; }
+.archive a:hover { text-decoration: underline; }
+.archive .stamp { margin: 0; }
+
+/* ---------- footer ---------- */
+.site-foot { display: flex; justify-content: center; margin-top: 2rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.site-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; color: var(--muted); }
+.site-foot a:hover { color: var(--ink); }
+
 /* ---------- print ---------- */
 @media print {
-  .site-head nav, .skip { display: none; }
+  .site-head nav, .skip, .site-foot { display: none; }
   a { color: inherit; }
   body { font-size: 11pt; }
 }

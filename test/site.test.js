@@ -10,10 +10,11 @@ const mk = (slug, tags, markdown = 'Lorem *ipsum*.') => ({
 const posts = [mk('2026-12-09-b', ['testing', 'Front End']), mk('2026-12-08-a', ['testing'])];
 const pages = Object.fromEntries(buildPages(posts, site).map((p) => [p.path, p.html]));
 
-test('buildPages makes a home page, a 404 page, one page per post, a tag index and one page per tag', () => {
+test('buildPages makes a home page, a 404 page, a posts list, one page per post, a tag index and one page per tag', () => {
   assert.deepEqual(Object.keys(pages).sort(), [
     '404.html',
     'index.html',
+    'posts.html',
     'posts/2026-12-08-a.html',
     'posts/2026-12-09-b.html',
     'tags.html',
@@ -27,6 +28,13 @@ test('home page lists every post newest first, with no pagination', () => {
   assert.ok(html.indexOf('2026-12-09-b') < html.indexOf('2026-12-08-a'));
   assert.doesNotMatch(html, /pager|Older entries/);
   assert.match(html, /<h1 class="visually-hidden">/);
+});
+
+test('home page shows each post in full, not its summary', () => {
+  const html = pages['index.html'];
+  assert.match(html, /<div class="post">\n<p>Lorem <em>ipsum<\/em>\.<\/p>/);
+  assert.doesNotMatch(html, /<p>S<\/p>/);
+  assert.match(html, /<a href="\.\/posts\/2026-12-09-b">/);
 });
 
 test('post page renders the markdown body under title, date and tags', () => {
@@ -45,11 +53,23 @@ test('tag index lists tags A to Z with counts and links to each tag page', () =>
   assert.match(html, /<span class="count">1<span class="visually-hidden"> entry<\/span>/);
 });
 
-test('tag page lists only that tag’s posts', () => {
+test('tag page lists only that tag’s posts, each in full', () => {
   const html = pages['tags/front-end.html'];
   assert.match(html, /<h1 class="page-title">#Front End<\/h1>/);
   assert.match(html, /2026-12-09-b/);
   assert.doesNotMatch(html, /2026-12-08-a/);
+  assert.match(html, /<div class="post">\n<p>Lorem <em>ipsum<\/em>\.<\/p>/);
+  assert.doesNotMatch(html, /<p>S<\/p>/);
+});
+
+test('posts page lists every post’s title and date, newest first, linking to each post', () => {
+  const html = pages['posts.html'];
+  assert.match(html, /<h1 class="page-title">Posts<\/h1>/);
+  assert.match(html, /<a href="\.\/posts" aria-current="page">Posts<\/a>/);
+  assert.match(html, /<li><a href="\.\/posts\/2026-12-09-b">Title 2026-12-09-b<\/a> <time class="stamp" datetime="2026-12-09">9 December 2026<\/time><\/li>/);
+  assert.ok(html.indexOf('2026-12-09-b') < html.indexOf('2026-12-08-a'));
+  assert.doesNotMatch(html, /Lorem/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/example\.test\/posts">/);
 });
 
 test('404 page says the page was not found and links home with root-absolute URLs', () => {

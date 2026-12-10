@@ -22,17 +22,18 @@ test('tagSlug makes tags safe for filenames and URLs', () => {
   assert.equal(tagSlug('C++ / Rust!'), 'c-rust');
 });
 
-test('postCard renders title, then date, then summary and tag links', () => {
-  const html = postCard(post, './');
+test('postCard renders title, then date, then the post body and tag links', () => {
+  const html = postCard(post, './', '<p>Body</p>\n');
   assert.match(html, /<h2><a href="\.\/posts\/2026-12-09-a">A &amp; &lt;b&gt;<\/a><\/h2>/);
   assert.match(html, /<time class="stamp" datetime="2026-12-09">9 December 2026<\/time>/);
   assert.ok(html.indexOf('<h2>') < html.indexOf('<time'), 'title comes before the date');
-  assert.match(html, /<p>Sum &lt;i&gt;<\/p>/);
+  assert.match(html, /<div class="post">\n<p>Body<\/p>\n<\/div>/);
+  assert.doesNotMatch(html, /Sum/);
   assert.match(html, /<a href="\.\/tags\/front-end">Front End<\/a>/);
 });
 
 test('postCard prefixes links with root for pages in sub-folders', () => {
-  const html = postCard(post, '../');
+  const html = postCard(post, '../', '');
   assert.match(html, /href="\.\.\/posts\/2026-12-09-a"/);
   assert.match(html, /href="\.\.\/tags\/testing"/);
 });
@@ -79,11 +80,18 @@ test('layout marks the current nav item', () => {
   assert.doesNotMatch(html, /<a href="\.\/" aria-current/);
 });
 
-test('layout has only a Tags link in the nav (the site name links home) and no footer', () => {
+test('layout has Posts and Tags links in the nav (the site name links home) and no footer without site.github', () => {
   const html = layout({ site, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<li><a href="\.\/posts">Posts<\/a><\/li>\s*<li><a href="\.\/tags">Tags<\/a><\/li>/);
   assert.match(html, /<a class="site-name" href="\.\/">Journal<\/a>/);
   assert.doesNotMatch(html, /<li><a href="\.\/">/);
   assert.doesNotMatch(html, /<footer/);
+});
+
+test('layout puts a GitHub icon link in the footer when site.github is set', () => {
+  const html = layout({ site: { ...site, github: 'https://github.com/someone' }, path: 'index.html', root: './', body: '' });
+  assert.match(html, /<footer class="site-foot">\s*<a href="https:\/\/github\.com\/someone" aria-label="GitHub">\s*<svg [^>]*aria-hidden="true"/);
+  assert.ok(html.indexOf('</main>') < html.indexOf('<footer'), 'footer comes after main');
 });
 
 test('layout falls back to lang "en" and an empty description when none is set', () => {

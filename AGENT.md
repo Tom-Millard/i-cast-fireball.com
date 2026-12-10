@@ -55,6 +55,8 @@ eslint.config.js  lint rules (flat config)
                 them once "CI passed" is green.
 test/           one *.test.js per src module + build.test.js (whole-site, temp dirs)
 test/fixtures/  small posts/ + data.json used by tests
+.claude/agents/post-reviewer.md  proofreading subagent for posts (spelling, grammar slips, tags;
+                keeps the author's voice). .claude/skills/review-post/ runs it as `/review-post`.
 spec/           the original hand-made HTML design. Reference only; never edited by the build.
 dist/           generated output. Never edit by hand; it's git-ignored.
 ```
@@ -63,7 +65,8 @@ dist/           generated output. Never edit by hand; it's git-ignored.
 
 ```json
 {
-  "site": { "title": "…", "url": "https://…", "description": "…", "lang": "en-GB" },
+  "site": { "title": "…", "url": "https://…", "description": "…", "lang": "en-GB",
+            "github": "optional; adds a GitHub icon link in the footer" },
   "posts": {
     "2026-12-09-description": {
       "title": "required", "summary": "required", "tags": ["required", "array"],
@@ -86,6 +89,9 @@ The key is the post's filename without `.md`. The date comes from the filename o
   build succeeds.
 
 ## How to work here
+
+- **Proofreading posts:** the owner has dyslexia. Use the `post-reviewer` subagent (`/review-post`)
+  for posts: fix spelling and clear slips only, never reword or restyle their writing.
 
 - **Coverage is 100%** (lines, branches, functions) for `src/`, enforced in CI. Every new line and
   branch needs a test. The only exclusions are the `if (import.meta.main)` command-line blocks in
@@ -110,8 +116,9 @@ The key is the post's filename without `.md`. The date comes from the filename o
 ## Design constraints (from spec/)
 
 - System font stacks only (no web fonts). Minimal / zero JS (currently none).
-- One column, max 750px. Traditional post format: **title, then date**, summary, tag chips.
-- No pagination: every post is on the home page; each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
+- One column, max 750px. Traditional post format: **title, then date**, the full post, tag chips.
+- `posts` lists every post's title and date (the archive); nav is Posts + Tags.
+- No pagination: every post is on the home page, in full (tag pages show their posts in full too); each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
 - Accessibility first: skip link, visible focus, `aria-current` nav, labelled tag lists,
   `<time datetime>`, a visually-hidden `<h1>` on pages without a visible one, AA contrast,
   light + dark via `light-dark()` and `prefers-color-scheme`.
