@@ -25,6 +25,17 @@
         "data",
         "testing"
       ]
+    },
+    "2026-12-14-it-doesnt-matter-how-many-times-you-run-it": {
+      "title": "It Doesn't Matter How Many Times You Run It",
+      "summary": "Why idempotency matters for infrastructure code like Terraform and Ansible, and how to keep it that way.",
+      "tags": [
+        "devops",
+        "terraform",
+        "ansible",
+        "infrastructure",
+        "testing"
+      ]
     }
   }
 }
