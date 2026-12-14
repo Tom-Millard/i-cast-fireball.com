@@ -71,6 +71,8 @@ export function layout({ site, title, description, path, root, body, current, ar
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${e(pageTitle)}</title>
   ${meta}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="${e(site.title)}" href="${root}feed.xml">
   <link rel="stylesheet" href="${root}style.css">
 </head>
 <body>
@@ -97,5 +99,35 @@ ${site.github ? `
   </div>
 </body>
 </html>
+`;
+}
+
+/**
+ * The RSS 2.0 feed at /feed.xml. `posts` are newest first, each with `body`: its rendered HTML,
+ * sent in full (escaped, as RSS expects). Dates are midnight UTC, like the rest of the site.
+ */
+export function rss(site, posts) {
+  const e = escapeHtml;
+  const home = absolute(site, '');
+  const items = posts.map((p) => {
+    const url = absolute(site, `posts/${p.slug}`);
+    return `    <item>
+      <title>${e(p.title)}</title>
+      <link>${e(url)}</link>
+      <guid isPermaLink="true">${e(url)}</guid>
+      <pubDate>${new Date(`${p.date}T00:00:00Z`).toUTCString()}</pubDate>
+${p.tags.map((t) => `      <category>${e(t)}</category>\n`).join('')}      <description>${e(p.body)}</description>
+    </item>\n`;
+  });
+  return `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${e(site.title)}</title>
+    <link>${e(home)}</link>
+    <description>${e(site.description || '')}</description>
+    <language>${e(site.lang || 'en')}</language>
+    <atom:link href="${e(absolute(site, 'feed.xml'))}" rel="self" type="application/rss+xml"/>
+${items.join('')}  </channel>
+</rss>
 `;
 }

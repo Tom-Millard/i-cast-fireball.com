@@ -110,6 +110,7 @@ dist/
   tags.html             all tags A to Z, with counts
   tags/<tag>.html       one page per tag
   404.html              "Page not found", served by your host for broken links
+  feed.xml              RSS feed of every post in full, linked from every page's <head>
   style.css
 ```
 
@@ -179,6 +180,5 @@ spec/         the original HTML design mock-up, kept for reference
 
 ## Not included (yet)
 
-- An RSS feed
 - Pagination, so every post goes on the home page
 - Copying images into `dist/`. Put images wherever your host serves them and reference them by path or URL.

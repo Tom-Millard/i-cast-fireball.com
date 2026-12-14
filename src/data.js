@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { marked } from 'marked';
 import { tagSlug } from './templates.js';
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -65,6 +66,15 @@ function checkTagPages(posts) {
   }
 }
 
+/** The post title is the page's h1, so a post's own headings must start at "##". */
+function checkHeadings(post) {
+  marked.walkTokens(marked.lexer(post.markdown), (t) => {
+    if (t.type === 'heading' && t.depth === 1) {
+      throw new Error(`posts/${post.slug}.md uses a level-1 heading ("${t.text}"); the title is the page's h1, so start at "##"`);
+    }
+  });
+}
+
 /**
  * Join markdown posts to their data.json entries. Every post needs an entry and
  * every entry needs a post, otherwise the build fails. Returns newest first.
@@ -82,6 +92,7 @@ export function mergePosts(posts, data) {
       const entry = entries[post.slug];
       if (!entry) throw new Error(`posts/${post.slug}.md has no entry in data.json`);
       check(post.slug, entry);
+      checkHeadings(post);
       return { ...entry, tags: uniqueTags(entry.tags), description: entry.description || entry.summary, ...post };
     })
     .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));

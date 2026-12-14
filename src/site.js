@@ -1,8 +1,17 @@
 import { marked } from 'marked';
-import { layout, postCard, stamp, tagList, tagSlug, escapeHtml } from './templates.js';
+import { layout, postCard, stamp, tagList, tagSlug, escapeHtml, rss } from './templates.js';
 
 const plural = (n) => (n === 1 ? 'entry' : 'entries');
-const card = (p, root) => postCard(p, root, marked.parse(p.markdown));
+/** Markdown -> HTML, with every heading moved `shift` levels down (never past h6). */
+function render(markdown, shift = 0) {
+  const tokens = marked.lexer(markdown);
+  marked.walkTokens(tokens, (t) => {
+    if (t.type === 'heading') t.depth = Math.min(6, t.depth + shift);
+  });
+  return marked.parser(tokens);
+}
+// On home and tag pages the post title is an h2, so the post's own "##" becomes h3.
+const card = (p, root) => postCard(p, root, render(p.markdown, 1));
 
 /** posts (newest first, from mergePosts) -> [{ path, html }] for every page of the site. */
 export function buildPages(posts, site) {
@@ -27,7 +36,7 @@ export function buildPages(posts, site) {
           ${stamp(p.date)}
           ${tagList(p.tags, '../')}
         </header>
-${marked.parse(p.markdown)}
+${render(p.markdown)}
       </article>`,
     });
   }
@@ -88,6 +97,8 @@ ${sorted
       <p>There’s nothing at this address. It may have moved, or the link may be mistyped.</p>
       <p>Try <a href="${siteRoot}">the journal</a> for every entry, or <a href="${siteRoot}tags">browse by tag</a>.</p>`,
   });
+
+  pages.push({ path: 'feed.xml', html: rss(site, posts.map((p) => ({ ...p, body: render(p.markdown) }))) });
 
   return pages;
 }

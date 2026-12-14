@@ -10,9 +10,10 @@ const mk = (slug, tags, markdown = 'Lorem *ipsum*.') => ({
 const posts = [mk('2026-12-09-b', ['testing', 'Front End']), mk('2026-12-08-a', ['testing'])];
 const pages = Object.fromEntries(buildPages(posts, site).map((p) => [p.path, p.html]));
 
-test('buildPages makes a home page, a 404 page, a posts list, one page per post, a tag index and one page per tag', () => {
+test('buildPages makes a home page, a 404 page, an RSS feed, a posts list, one page per post, a tag index and one page per tag', () => {
   assert.deepEqual(Object.keys(pages).sort(), [
     '404.html',
+    'feed.xml',
     'index.html',
     'posts.html',
     'posts/2026-12-08-a.html',
@@ -88,4 +89,20 @@ test('404 page links respect a site that lives under a sub-path', () => {
   const html = buildPages(posts, sub).find((p) => p.path === '404.html').html;
   assert.match(html, /href="\/journal\/style\.css"/);
   assert.match(html, /href="\/journal\/"/);
+});
+
+test('headings in a post drop one level on home and tag pages, under the h2 post title', () => {
+  const deep = [mk('2026-12-09-h', ['testing'], '## Section\n\n### Sub\n\n> ###### Deepest')];
+  const out = Object.fromEntries(buildPages(deep, site).map((p) => [p.path, p.html]));
+  for (const path of ['index.html', 'tags/testing.html']) {
+    assert.match(out[path], /<h3>Section<\/h3>[\s\S]*<h4>Sub<\/h4>[\s\S]*<h6>Deepest<\/h6>/);
+    assert.doesNotMatch(out[path], /<h2>Section/);
+  }
+  assert.match(out['posts/2026-12-09-h.html'], /<h2>Section<\/h2>[\s\S]*<h3>Sub<\/h3>[\s\S]*<h6>Deepest<\/h6>/);
+});
+
+test('feed lists every post newest first, each with its full body', () => {
+  const xml = pages['feed.xml'];
+  assert.ok(xml.indexOf('2026-12-09-b') < xml.indexOf('2026-12-08-a'));
+  assert.match(xml, /&lt;p&gt;Lorem &lt;em&gt;ipsum&lt;\/em&gt;\.&lt;\/p&gt;/);
 });
