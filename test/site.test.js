@@ -89,3 +89,13 @@ test('404 page links respect a site that lives under a sub-path', () => {
   assert.match(html, /href="\/journal\/style\.css"/);
   assert.match(html, /href="\/journal\/"/);
 });
+
+test('headings in a post drop one level on home and tag pages, under the h2 post title', () => {
+  const deep = [mk('2026-12-09-h', ['testing'], '## Section\n\n### Sub\n\n> ###### Deepest')];
+  const out = Object.fromEntries(buildPages(deep, site).map((p) => [p.path, p.html]));
+  for (const path of ['index.html', 'tags/testing.html']) {
+    assert.match(out[path], /<h3>Section<\/h3>[\s\S]*<h4>Sub<\/h4>[\s\S]*<h6>Deepest<\/h6>/);
+    assert.doesNotMatch(out[path], /<h2>Section/);
+  }
+  assert.match(out['posts/2026-12-09-h.html'], /<h2>Section<\/h2>[\s\S]*<h3>Sub<\/h3>[\s\S]*<h6>Deepest<\/h6>/);
+});

@@ -84,6 +84,8 @@ The key is the post's filename without `.md`. The date comes from the filename o
 ## Rules the build enforces (keep them)
 
 - Every `.md` needs a `data.json` entry and every entry needs a `.md`. Mismatch = build fails.
+- Post headings start at `##`: the title is the page's h1, so a `#` (or `===`) heading fails the build.
+  On home and tag pages the title is an h2, so `site.js` renders post headings one level lower there.
 - `site.title` and an absolute `site.url` are required.
 - Tags: repeats on a post (case/space-insensitive) are de-duplicated. A tag must have a non-empty
   `tagSlug`. Two *different* tags that slug to the same page fail the build.

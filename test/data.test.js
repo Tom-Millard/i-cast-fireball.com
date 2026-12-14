@@ -119,3 +119,15 @@ test('mergePosts treats a missing "posts" as no entries', () => {
   assert.deepEqual(mergePosts([], {}), []);
   assert.throws(() => mergePosts([post('2026-12-09-a')], {}), /2026-12-09-a/);
 });
+
+test('mergePosts rejects a post that uses a level-1 heading, since the title is the page h1', () => {
+  for (const markdown of ['Intro\n\n# Section', 'Section\n=======']) {
+    const p = { ...post('2026-12-09-a'), markdown };
+    assert.throws(() => mergePosts([p], { posts: { '2026-12-09-a': meta() } }), /posts\/2026-12-09-a\.md.*level-1 heading.*"##"/);
+  }
+});
+
+test('mergePosts allows "#" that is not a level-1 heading', () => {
+  const p = { ...post('2026-12-09-a'), markdown: '## Section\n\n```sh\n# a comment\n```' };
+  assert.equal(mergePosts([p], { posts: { '2026-12-09-a': meta() } }).length, 1);
+});

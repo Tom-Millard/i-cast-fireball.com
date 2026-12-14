@@ -98,7 +98,8 @@ main { padding-block: 2rem 4rem; }
 .post h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 .post-head { margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
 .post-head .stamp { margin-bottom: .5rem; }
-.post h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+.post h2, .entry .post h3 { font-size: 1.3rem; margin: 2rem 0 .5rem; }  /* post-body headings sit a level lower on cards */
+.post h3, .entry .post h4 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
 .post ul:not(.tags), .post ol { padding-inline-start: 1.25rem; }
 .post li + li { margin-top: .25rem; }
 
