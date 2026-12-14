@@ -10,8 +10,10 @@
     "test:watch": "node --test --watch test/",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include-all --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/",
     "lint": "eslint .",
+    "lint:html": "html-validate dist",
+    "a11y": "npm run build && npm run lint:html && node scripts/a11y.js",
     "audit": "npm audit --audit-level=moderate",
-    "check": "npm run lint && npm run test:coverage && npm run build",
+    "check": "npm run lint && npm run test:coverage && npm run a11y",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "dev": "npm run build && node src/serve.js",
     "deploy": "npm run check && wrangler deploy"
@@ -23,9 +25,12 @@
     "marked": "18.4.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
     "globals": "17.15.0",
+    "html-validate": "11.29.0",
+    "playwright": "1.66.0",
     "wrangler": "4.172.1"
   }
 }

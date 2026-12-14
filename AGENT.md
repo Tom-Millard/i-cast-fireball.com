@@ -14,8 +14,10 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
 | `npm run test:coverage` | Tests + coverage of `src/` (Node's built-in coverage). Fails below 100% lines/branches/functions. |
 | `npm run lint` | ESLint (`eslint.config.js`). Must pass before you finish. |
+| `npm run lint:html` | html-validate (`.htmlvalidate.json`: `recommended` + `a11y` presets) on all of `dist/` except `sandbox/` (`.htmlvalidateignore`). Needs a build first. Off: `no-inline-style` (Mermaid SVGs in posts use it) and `long-title` (SEO, not accessibility). |
+| `npm run a11y` | build && lint:html && `scripts/a11y.js` (axe-core, WCAG 2.2 A/AA + best practice, every page in light and dark mode). Needs Chromium once: `npx playwright install chromium`. |
 | `npm run audit` | `npm audit --audit-level=moderate`. |
-| `npm run check` | lint && test:coverage && build: the local equivalent of CI. |
+| `npm run check` | lint && test:coverage && a11y (which builds): the local equivalent of CI. |
 | `npm run test:watch` | Re-run tests on change. |
 | `npm run build` | Build the real site into `dist/`. |
 | `npm run clean` | Delete `dist/`. |
@@ -25,7 +27,8 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 Requires Node ≥ 26. Always target the latest Node release: `.nvmrc` is the single source
 (CI reads it); when a new Node major ships, bump `.nvmrc` and `engines` together and use its new APIs
 (e.g. `import.meta.dirname`, `import.meta.main`). The only runtime dependency is `marked`; dev dependencies are
-`wrangler`, `eslint`, `@eslint/js` and `globals`. Don't add packages without a clear need.
+`wrangler`, `eslint`, `@eslint/js`, `globals`, and for accessibility `html-validate`, `playwright` and
+`@axe-core/playwright`. Don't add packages without a clear need.
 
 ## Layout
 
@@ -43,7 +46,11 @@ src/
 wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
                 and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
 eslint.config.js  lint rules (flat config)
-.github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), npm audit, dependency review, CodeQL.
+.htmlvalidate.json  html-validate rules for `npm run lint:html`; .htmlvalidateignore skips dist/sandbox/
+scripts/a11y.js  axe-core check: serves dist/ with src/serve.js, runs axe in Playwright Chromium on every
+                page (not sandbox/) in light and dark. Outside src/, so not under the coverage rule.
+.github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), accessibility (`npm run a11y`), npm audit,
+                dependency review, CodeQL.
                 The "CI passed" job gates merges; add any new job to its `needs`.
                 On main (push or manual run) a Deploy job runs after "CI passed": build,
                 `wrangler deploy` (CLOUDFLARE_API_TOKEN repo secret), then a live smoke test.
@@ -125,7 +132,8 @@ The key is the post's filename without `.md`. The date comes from the filename o
 - No pagination: every post is on the home page, in full (tag pages show their posts in full too); each tag has its own page at `tags/<slug>` (file `tags/<slug>.html`).
 - Accessibility first: skip link, visible focus, `aria-current` nav, labelled tag lists,
   `<time datetime>`, a visually-hidden `<h1>` on pages without a visible one, AA contrast,
-  light + dark via `light-dark()` and `prefers-color-scheme`.
+  light + dark via `light-dark()` and `prefers-color-scheme`. `npm run a11y` (in CI) enforces
+  what it can; fix the page, never turn off an accessibility rule to make it pass.
 
 ## Environment notes
 
