@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Masking pipeline
+  accDescr: Production MySQL is dumped with a read only user and piped into myanon, which masks the data. The masked SQL is gzipped into db_datetime.sql.gz, uploaded, then imported into the lower environment MySQL.
+  A[(Production MySQL)] -->|mysqldump, read only user| B[myanon]
+  B -->|masked SQL| C[gzip]
+  C --> D["db_&lt;datetime&gt;.sql.gz"]
+  D --> E[Upload]
+  E --> F[(Lower env MySQL)]
