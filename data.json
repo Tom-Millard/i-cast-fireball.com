@@ -15,6 +15,16 @@
         "claude",
         "career"
       ]
+    },
+    "2026-12-14-masking-production-data-for-lower-environment": {
+      "title": "Masking Production Data for Lower Environments",
+      "summary": "How to safely copy masked production data into UAT and other lower environments, keeping PII off disc.",
+      "tags": [
+        "mysql",
+        "security",
+        "data",
+        "testing"
+      ]
     }
   }
 }
