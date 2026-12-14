@@ -1,5 +1,5 @@
 import { marked } from 'marked';
-import { layout, postCard, stamp, tagList, tagSlug, escapeHtml } from './templates.js';
+import { layout, postCard, stamp, tagList, tagSlug, escapeHtml, rss } from './templates.js';
 
 const plural = (n) => (n === 1 ? 'entry' : 'entries');
 /** Markdown -> HTML, with every heading moved `shift` levels down (never past h6). */
@@ -97,6 +97,8 @@ ${sorted
       <p>There’s nothing at this address. It may have moved, or the link may be mistyped.</p>
       <p>Try <a href="${siteRoot}">the journal</a> for every entry, or <a href="${siteRoot}tags">browse by tag</a>.</p>`,
   });
+
+  pages.push({ path: 'feed.xml', html: rss(site, posts.map((p) => ({ ...p, body: render(p.markdown) }))) });
 
   return pages;
 }
