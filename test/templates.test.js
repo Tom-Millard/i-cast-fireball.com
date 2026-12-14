@@ -99,3 +99,8 @@ test('layout falls back to lang "en" and an empty description when none is set',
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<meta name="description" content="">/);
 });
+
+test('layout sets a fire emoji favicon as an inline SVG, so it works at any page depth', () => {
+  const html = layout({ site, title: 'Page', path: 'posts/x.html', root: '../', body: '' });
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,[^"]*%F0%9F%94%A5[^"]*">/);
+});
