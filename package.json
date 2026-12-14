@@ -10,7 +10,7 @@
     "test:watch": "node --test --watch test/",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include-all --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/",
     "lint": "eslint .",
-    "lint:html": "html-validate \"dist/*.html\" \"dist/posts/*.html\" \"dist/tags/*.html\"",
+    "lint:html": "html-validate dist",
     "a11y": "npm run build && npm run lint:html && node scripts/a11y.js",
     "audit": "npm audit --audit-level=moderate",
     "check": "npm run lint && npm run test:coverage && npm run a11y",

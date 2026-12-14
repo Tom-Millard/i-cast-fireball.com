@@ -30,7 +30,9 @@ try {
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
     for (const path of paths) {
-      await page.goto(base + path);
+      const response = await page.goto(base + path);
+      // A bad URL mapping would serve 404.html, which axe would happily pass.
+      if (response?.status() !== 200) throw new Error(`${path} returned ${response?.status()}`);
       const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       for (const v of violations) {
         problems++;

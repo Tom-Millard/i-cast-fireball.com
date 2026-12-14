@@ -14,7 +14,7 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
 | `npm run test:coverage` | Tests + coverage of `src/` (Node's built-in coverage). Fails below 100% lines/branches/functions. |
 | `npm run lint` | ESLint (`eslint.config.js`). Must pass before you finish. |
-| `npm run lint:html` | html-validate (`.htmlvalidate.json`: `recommended` + `a11y` presets) on the built `dist/` pages, not `sandbox/`. Needs a build first. Off: `no-inline-style` (Mermaid SVGs in posts use it) and `long-title` (SEO, not accessibility). |
+| `npm run lint:html` | html-validate (`.htmlvalidate.json`: `recommended` + `a11y` presets) on all of `dist/` except `sandbox/` (`.htmlvalidateignore`). Needs a build first. Off: `no-inline-style` (Mermaid SVGs in posts use it) and `long-title` (SEO, not accessibility). |
 | `npm run a11y` | build && lint:html && `scripts/a11y.js` (axe-core, WCAG 2.2 A/AA + best practice, every page in light and dark mode). Needs Chromium once: `npx playwright install chromium`. |
 | `npm run audit` | `npm audit --audit-level=moderate`. |
 | `npm run check` | lint && test:coverage && a11y (which builds): the local equivalent of CI. |
@@ -46,7 +46,7 @@ src/
 wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
                 and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
 eslint.config.js  lint rules (flat config)
-.htmlvalidate.json  html-validate rules for `npm run lint:html`
+.htmlvalidate.json  html-validate rules for `npm run lint:html`; .htmlvalidateignore skips dist/sandbox/
 scripts/a11y.js  axe-core check: serves dist/ with src/serve.js, runs axe in Playwright Chromium on every
                 page (not sandbox/) in light and dark. Outside src/, so not under the coverage rule.
 .github/workflows/ci.yml  CI: lint, tests (Node from .nvmrc), accessibility (`npm run a11y`), npm audit,
@@ -133,7 +133,7 @@ The key is the post's filename without `.md`. The date comes from the filename o
 - Accessibility first: skip link, visible focus, `aria-current` nav, labelled tag lists,
   `<time datetime>`, a visually-hidden `<h1>` on pages without a visible one, AA contrast,
   light + dark via `light-dark()` and `prefers-color-scheme`. `npm run a11y` (in CI) enforces
-  what it can; fix the page, never loosen the rules to make it pass.
+  what it can; fix the page, never turn off an accessibility rule to make it pass.
 
 ## Environment notes
 
