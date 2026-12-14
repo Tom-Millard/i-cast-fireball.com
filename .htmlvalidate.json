@@ -1,3 +1,7 @@
 {
-  "extends": ["html-validate:recommended", "html-validate:a11y"]
+  "extends": ["html-validate:recommended", "html-validate:a11y"],
+  "rules": {
+    "no-inline-style": "off",
+    "long-title": "off"
+  }
 }

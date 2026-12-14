@@ -14,7 +14,7 @@ A tiny static site generator for a personal work journal, written in Node (ESM, 
 | `npm test` | Run all tests (`node --test test/`). Must pass before you finish. |
 | `npm run test:coverage` | Tests + coverage of `src/` (Node's built-in coverage). Fails below 100% lines/branches/functions. |
 | `npm run lint` | ESLint (`eslint.config.js`). Must pass before you finish. |
-| `npm run lint:html` | html-validate (`.htmlvalidate.json`: `recommended` + `a11y` presets) on the built `dist/` pages, not `sandbox/`. Needs a build first. |
+| `npm run lint:html` | html-validate (`.htmlvalidate.json`: `recommended` + `a11y` presets) on the built `dist/` pages, not `sandbox/`. Needs a build first. Off: `no-inline-style` (Mermaid SVGs in posts use it) and `long-title` (SEO, not accessibility). |
 | `npm run a11y` | build && lint:html && `scripts/a11y.js` (axe-core, WCAG 2.2 A/AA + best practice, every page in light and dark mode). Needs Chromium once: `npx playwright install chromium`. |
 | `npm run audit` | `npm audit --audit-level=moderate`. |
 | `npm run check` | lint && test:coverage && a11y (which builds): the local equivalent of CI. |
