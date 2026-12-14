@@ -15,6 +15,7 @@ before(async () => {
   await writeFile(join(dir, 'tags.html'), 'tags');
   await writeFile(join(dir, 'posts', 'a.html'), 'post a');
   await writeFile(join(dir, 'style.css'), 'body{}');
+  await writeFile(join(dir, 'feed.xml'), '<rss/>');
   await writeFile(join(dir, '404.html'), 'missing');
   await writeFile(join(tmp, 'secret.txt'), 'secret');
   server = createServer(dir);
@@ -33,6 +34,13 @@ test('serves index.html at /', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.equal(await res.text(), 'home');
+});
+
+test('serves feed.xml as XML', async () => {
+  const res = await get('/feed.xml');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/xml; charset=utf-8');
+  assert.equal(await res.text(), '<rss/>');
 });
 
 test('serves x.html at the clean URL /x', async () => {

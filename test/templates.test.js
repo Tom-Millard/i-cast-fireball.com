@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeHtml, formatDate, tagSlug, layout, postCard } from '../src/templates.js';
+import { escapeHtml, formatDate, tagSlug, layout, postCard, rss } from '../src/templates.js';
 
 const site = { title: 'Journal', url: 'https://example.test/', description: 'Site desc', lang: 'en-GB' };
 const post = {
@@ -103,4 +103,30 @@ test('layout falls back to lang "en" and an empty description when none is set',
 test('layout sets a fire emoji favicon as an inline SVG, so it works at any page depth', () => {
   const html = layout({ site, title: 'Page', path: 'posts/x.html', root: '../', body: '' });
   assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,[^"]*%F0%9F%94%A5[^"]*">/);
+});
+
+test('layout links every page to the RSS feed so readers can find it', () => {
+  const html = layout({ site, title: 'Page', path: 'posts/x.html', root: '../', body: '' });
+  assert.match(html, /<link rel="alternate" type="application\/rss\+xml" title="Journal" href="\.\.\/feed\.xml">/);
+});
+
+test('rss writes an RSS 2.0 channel for the site with one item per post, body in full', () => {
+  const xml = rss(site, [{ ...post, body: '<p>Hi & bye</p>\n' }]);
+  assert.match(xml, /^<\?xml version="1\.0" encoding="utf-8"\?>\n<rss version="2\.0" xmlns:atom="http:\/\/www\.w3\.org\/2005\/Atom">/);
+  assert.match(xml, /<channel>\s*<title>Journal<\/title>\s*<link>https:\/\/example\.test\/<\/link>\s*<description>Site desc<\/description>\s*<language>en-GB<\/language>/);
+  assert.match(xml, /<atom:link href="https:\/\/example\.test\/feed\.xml" rel="self" type="application\/rss\+xml"\/>/);
+  assert.match(xml, /<item>\s*<title>A &amp; &lt;b&gt;<\/title>/);
+  assert.match(xml, /<link>https:\/\/example\.test\/posts\/2026-12-09-a<\/link>/);
+  assert.match(xml, /<guid isPermaLink="true">https:\/\/example\.test\/posts\/2026-12-09-a<\/guid>/);
+  assert.match(xml, /<pubDate>Wed, 09 Dec 2026 00:00:00 GMT<\/pubDate>/);
+  assert.match(xml, /<category>testing<\/category>\s*<category>Front End<\/category>/);
+  assert.match(xml, /<description>&lt;p&gt;Hi &amp; bye&lt;\/p&gt;\n<\/description>/);
+  assert.match(xml, /<\/channel>\n<\/rss>\n$/);
+});
+
+test('rss falls back to lang "en" and an empty description when none is set', () => {
+  const xml = rss({ title: 'J', url: 'https://example.test' }, []);
+  assert.match(xml, /<description><\/description>/);
+  assert.match(xml, /<language>en<\/language>/);
+  assert.doesNotMatch(xml, /<item>/);
 });

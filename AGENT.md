@@ -37,8 +37,8 @@ src/
   build.js      entry point / CLI; orchestrates, writes dist/ atomically (temp dir + rename)
   posts.js      parseFilename(), readPosts()
   data.js       loadData(), checkSite(), mergePosts() — all validation lives here
-  site.js       buildPages(posts, site) -> [{ path, html }]; pure, no I/O
-  templates.js  escapeHtml, formatDate, tagSlug, layout, postCard, stamp, tagList
+  site.js       buildPages(posts, site) -> [{ path, html }] (pages + feed.xml); pure, no I/O
+  templates.js  escapeHtml, formatDate, tagSlug, layout, postCard, stamp, tagList, rss (RSS 2.0 feed)
   assets/style.css   the stylesheet copied to dist/ — edit THIS one
 wrangler.jsonc  Cloudflare config: html_handling "auto-trailing-slash" (clean URLs, .html -> 307)
                 and not_found_handling "404-page". No Worker script; Cloudflare serves dist/ directly.
@@ -104,7 +104,7 @@ The key is the post's filename without `.md`. The date comes from the filename o
 - **TDD.** Write or extend a failing test first, see it fail, then implement. Use `node:test` +
   `node:assert/strict`; no test framework. Keep `site.js`/`templates.js` pure so they're unit-testable.
 - **Keep it minimal.** The owner prefers the least code that does the job. Don't add features
-  (pagination, RSS, dev server, image copying) unless asked.
+  (pagination, image copying) unless asked.
 - **Ask before implementing** anything non-trivial or ambiguous. Plan first, then confirm.
 - **Escape everything** from `data.json` with `escapeHtml`. Markdown bodies are trusted (owner-written) and
   rendered by `marked` unescaped.
