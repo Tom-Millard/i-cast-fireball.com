@@ -1,4 +1,4 @@
-# Lint, security and tests. Runs on every PR into main and on main itself.
+# Lint, accessibility, security and tests. Runs on every PR into main and on main itself.
 # Branch protection (.github/rulesets/main.json) requires the "CI passed" job,
 # which only succeeds when every other job did. Add new jobs to its `needs`.
 # On main (a merged PR, or a manual "Run workflow"), the Deploy job then builds
@@ -72,6 +72,23 @@ jobs:
       - name: Build the real site (validates posts/ and data.json)
         run: npm run build
 
+  accessibility:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Build, then html-validate and axe-core (light and dark) on every page
+        run: npm run a11y
+
   audit:
     name: npm audit
     runs-on: ubuntu-latest
@@ -125,7 +142,7 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [lint, test, audit, dependency-review, codeql]
+    needs: [lint, test, accessibility, audit, dependency-review, codeql]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job succeeded (dependency review is skipped outside PRs)

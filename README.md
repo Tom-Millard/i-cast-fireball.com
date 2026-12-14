@@ -92,12 +92,13 @@ Tags that would clash on one page (like `C++` and `C#`) stop the build so you ca
 | `npm test` | Run the tests |
 | `npm run test:coverage` | Run the tests with a coverage report; fails below 100% |
 | `npm run lint` | Check the code with ESLint |
+| `npm run a11y` | Build, then check every page for accessibility problems (html-validate, then axe-core in light and dark mode). The first time, run `npx playwright install chromium` to download the browser it uses |
 | `npm run audit` | Check dependencies for known vulnerabilities |
-| `npm run check` | Lint, test with coverage, and build: what CI runs. Do this before opening a PR |
+| `npm run check` | Lint, test with coverage, build and check accessibility: what CI runs. Do this before opening a PR |
 | `npm run test:watch` | Re-run tests when files change |
 | `npm run clean` | Delete `dist/` |
 | `npm run dev` | Build, then serve the site at <http://localhost:8080> (set `PORT` to change it) |
-| `npm run deploy` | Lint, test, build and publish to Cloudflare Workers |
+| `npm run deploy` | Run `npm run check`, then publish to Cloudflare Workers |
 
 ## What gets built
 
@@ -152,6 +153,9 @@ the **CI passed** check is green. CI (`.github/workflows/ci.yml`) runs on every 
 - **Tests**: the tests with code coverage, and a real `npm run build`, on Node 26 (from `.nvmrc`).
   Coverage of `src/` must stay at 100% for lines, branches and functions, or CI fails.
   The coverage table is shown on each CI run's **Summary** page.
+- **Accessibility**: builds the site, checks the HTML with html-validate (its accessibility rules
+  included), then opens every page (not `sandbox/`) in headless Chromium in light and dark mode and
+  runs axe-core against WCAG 2.2 AA. Any problem fails CI, with the page and rule in the log.
 - **Security**: `npm audit`, npm registry signature checks, dependency review of the PR's changes,
   and CodeQL code scanning.
 
@@ -167,6 +171,7 @@ open for you to fix or close.
 posts/        your Markdown posts
 data.json     site settings and post details
 src/          the generator and dev server (src/assets/style.css is the stylesheet to edit)
+scripts/      a11y.js, the axe-core accessibility check (`npm run a11y`)
 test/         tests (Node's built-in test runner)
 .github/      CI workflow, Dependabot config, and the branch protection ruleset for main
 spec/         the original HTML design mock-up, kept for reference
